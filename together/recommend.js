@@ -113,7 +113,7 @@ function ruleProfile(text) {
 
   p.school = canonicalSchool(text);
 
-  if (has('清寒', '低收', '中低收', '弱勢', '單親', '隔代', '家境', '經濟困難', '經濟不好', '經濟狀況', '繳不起', '學貸', '打工賺學費')) p.identities.push('清寒/經濟弱勢');
+  if (has('清寒', '低收', '中低收', '弱勢', '單親', '隔代', '家境', '經濟困難', '經濟不好', '經濟狀況', '吃緊', '經濟壓力', '經濟負擔', '沒什麼錢', '缺錢', '繳不起', '學貸', '打工賺學費')) p.identities.push('清寒/經濟弱勢');
   if (has('原住民', '原民')) p.identities.push('原住民');
 
   for (const city of CITIES) if (t.includes(norm(city))) p.cities.push(city);
@@ -142,7 +142,8 @@ function ruleProfile(text) {
 }
 
 // ---------- 大型語言模型判讀（有設定金鑰才會用） ----------
-const LLM_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS) || 8000;
+const LLM_TIMEOUT_MS = Number(process.env.LLM_TIMEOUT_MS) || 12000;
+let lastAiError = '';
 
 function llmInstruction(text) {
   return [
@@ -169,8 +170,29 @@ function parseJsonLoose(s) {
   return m ? JSON.parse(m[0]) : null;
 }
 
+// 新申請的金鑰不一定能用舊模型，所以依序嘗試；找不到模型或沒有權限就換下一個
+const GEMINI_MODELS = process.env.GEMINI_MODEL
+  ? [process.env.GEMINI_MODEL]
+  : ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+let geminiWorking = '';
+
 async function callGemini(text, signal) {
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const models = geminiWorking ? [geminiWorking, ...GEMINI_MODELS.filter((m) => m !== geminiWorking)] : GEMINI_MODELS;
+  let lastErr;
+  for (const model of models) {
+    try {
+      const out = await callGeminiModel(model, text, signal);
+      geminiWorking = model;
+      return out;
+    } catch (err) {
+      lastErr = err;
+      if (!err.tryNext) throw err;
+    }
+  }
+  throw lastErr;
+}
+
+async function callGeminiModel(model, text, signal) {
   const base = process.env.GEMINI_BASE_URL || 'https://generativelanguage.googleapis.com';
   const res = await fetch(`${base}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: 'POST',
@@ -181,7 +203,12 @@ async function callGemini(text, signal) {
       generationConfig: { temperature: 0, responseMimeType: 'application/json' },
     }),
   });
-  if (!res.ok) throw new Error(`Gemini ${res.status}`);
+  if (!res.ok) {
+    const detail = await res.json().catch(() => ({}));
+    const err = new Error(`Gemini ${model} ${res.status} ${String(detail?.error?.message || '').slice(0, 160)}`);
+    err.tryNext = [403, 404].includes(res.status);
+    throw err;
+  }
   const data = await res.json();
   return parseJsonLoose(data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join(''));
 }
@@ -195,7 +222,10 @@ async function callClaude(text, signal) {
     headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
     body: JSON.stringify({ model, max_tokens: 400, temperature: 0, messages: [{ role: 'user', content: llmInstruction(text) }] }),
   });
-  if (!res.ok) throw new Error(`Claude ${res.status}`);
+  if (!res.ok) {
+    const detail = await res.json().catch(() => ({}));
+    throw new Error(`Claude ${model} ${res.status} ${String(detail?.error?.message || '').slice(0, 160)}`);
+  }
   const data = await res.json();
   return parseJsonLoose((data?.content || []).map((c) => c.text || '').join(''));
 }
@@ -220,10 +250,12 @@ async function understand(text) {
     if (!merged.year) merged.year = rules.year;
     for (const key of ['identities', 'cities', 'goals', 'topics']) merged[key] = [...new Set([...ai[key], ...rules[key]])];
     merged.openOnly = ai.openOnly || rules.openOnly;
+    lastAiError = '';
     return { profile: merged, source: 'ai', provider: provider.name };
   } catch (err) {
-    console.warn(`[推薦] ${provider.name} 無法使用（${err.name === 'AbortError' ? '逾時' : err.message}），改用規則判讀`);
-    return { profile: rules, source: 'rules', fallback: true };
+    lastAiError = err.name === 'AbortError' ? `${provider.name} 超過 ${LLM_TIMEOUT_MS / 1000} 秒沒有回應` : err.message;
+    console.warn(`[推薦] ${lastAiError}，改用規則判讀`);
+    return { profile: rules, source: 'rules', fallback: true, aiError: lastAiError };
   } finally {
     clearTimeout(timer);
   }
@@ -326,11 +358,11 @@ function describeProfile(p) {
 }
 
 async function recommend(text, { list, daysLeft, limit = 8 }) {
-  const { profile, source, provider, fallback } = await understand(text);
+  const { profile, source, provider, fallback, aiError } = await understand(text);
   const chips = describeProfile(profile);
   const hasIntent = profile.goals.length || profile.topics.length || profile.department || profile.identities.length;
   if (!hasIntent) {
-    return { profile, chips, source, provider, fallback, items: [], total: 0, needMore: true };
+    return { profile, chips, source, provider, fallback, aiError, items: [], total: 0, needMore: true };
   }
   const scored = [];
   for (const g of list) {
@@ -339,7 +371,12 @@ async function recommend(text, { list, daysLeft, limit = 8 }) {
     scored.push({ g, ...r });
   }
   scored.sort((a, b) => b.score - a.score || b.relevant - a.relevant || a.g.order - b.g.order);
-  return { profile, chips, source, provider, fallback, total: scored.length, items: scored.slice(0, limit) };
+  return { profile, chips, source, provider, fallback, aiError, total: scored.length, items: scored.slice(0, limit) };
 }
 
-module.exports = { recommend, ruleProfile, sanitizeProfile, scoreGrant };
+function aiStatus() {
+  const provider = llmProvider();
+  return { provider: provider ? provider.name : null, model: provider && provider.name === 'Gemini' ? geminiWorking || GEMINI_MODELS[0] : provider ? process.env.ANTHROPIC_MODEL || 'claude-haiku-5-5' : null, lastError: lastAiError || null };
+}
+
+module.exports = { recommend, aiStatus, ruleProfile, sanitizeProfile, scoreGrant };

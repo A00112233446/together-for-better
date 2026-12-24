@@ -10,7 +10,7 @@ const { promisify } = require('util');
 const { spawn } = require('child_process');
 
 const scrypt = promisify(crypto.scrypt);
-const { recommend } = require('./recommend');
+const { recommend, aiStatus } = require('./recommend');
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -86,8 +86,9 @@ const db = {
   sessions: readJson('sessions.json', {}),
   subscribers: readJson('subscribers.json', []),
   inquiries: readJson('host-inquiries.json', []),
+  experiences: readJson('experiences.json', []), // 使用者分享的申請經驗（含待審核）
 };
-const DB_FILES = { users: 'users.json', sessions: 'sessions.json', subscribers: 'subscribers.json', inquiries: 'host-inquiries.json' };
+const DB_FILES = { users: 'users.json', sessions: 'sessions.json', subscribers: 'subscribers.json', inquiries: 'host-inquiries.json', experiences: 'experiences.json' };
 const save = (name) => writeJson(DB_FILES[name], db[name]);
 
 // ======================================================================
@@ -605,6 +606,56 @@ async function hashPassword(password, saltHex) {
   return { salt: salt.toString('hex'), hash: hash.toString('hex') };
 }
 
+// ======================================================================
+// 申請經驗分享
+//   - 使用者送出的經驗先存成「待審核」，管理員核准後才公開
+//   - data/experiences.json 是已整理好、放在 GitHub 上的經驗（Render 重新部署也不會消失）
+//   - 管理員：Render 環境變數 ADMIN_EMAILS（多個用逗號分隔）
+// ======================================================================
+const ADMIN_EMAILS = String(process.env.ADMIN_EMAILS || '').split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+const isAdmin = (u) => Boolean(u && ADMIN_EMAILS.includes(String(u.email).toLowerCase()));
+const EXP_RESULTS = ['錄取', '未錄取', '還在等結果', '沒有送件'];
+const CURATED_EXP_FILE = path.join(DATA_DIR, 'experiences.json');
+let curatedCache = { mtimeMs: -1, list: [] };
+
+function curatedExperiences() {
+  try {
+    const { mtimeMs } = fs.statSync(CURATED_EXP_FILE);
+    if (mtimeMs !== curatedCache.mtimeMs) {
+      const raw = JSON.parse(fs.readFileSync(CURATED_EXP_FILE, 'utf8'));
+      curatedCache = { mtimeMs, list: Array.isArray(raw) ? raw.map((e) => ({ ...e, status: 'approved', curated: true })) : [] };
+    }
+  } catch (err) {
+    if (err.code !== 'ENOENT') console.warn('讀取 data/experiences.json 失敗：', err.message);
+    curatedCache = { mtimeMs: -1, list: [] };
+  }
+  return curatedCache.list;
+}
+
+function publicExperience(e, user) {
+  return {
+    id: e.id,
+    grantId: e.grantId,
+    name: e.showName && e.name ? e.name : '匿名',
+    year: e.year || '',
+    result: e.result || '',
+    difficulty: e.difficulty || null,
+    timeline: e.timeline || '',
+    tip: e.tip || '',
+    createdAt: e.createdAt,
+    status: e.status,
+    mine: Boolean(user && e.userId === user.id),
+  };
+}
+
+function approvedExperiences(grantId) {
+  const fromUsers = db.experiences.filter((e) => e.status === 'approved');
+  const curatedIds = new Set(curatedExperiences().map((e) => e.id));
+  return [...curatedExperiences(), ...fromUsers.filter((e) => !curatedIds.has(e.id))]
+    .filter((e) => !grantId || e.grantId === grantId)
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+
 const DEFAULT_PROFILE = { applicant: '', region: '', isTaiwanese: true, isLowIncome: false, isFemaleFounder: false };
 
 function publicUser(u) {
@@ -616,6 +667,7 @@ function publicUser(u) {
     profile: { ...DEFAULT_PROFILE, ...u.profile },
     favorites: u.favorites,
     tracker: u.tracker,
+    isAdmin: isAdmin(u),
   };
 }
 
@@ -746,6 +798,11 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, toPublicGrant(requireGrant(grantMatch[1]), user));
   }
 
+  // 檢查 AI 有沒有接上（不會顯示金鑰）
+  if (method === 'GET' && pathname === '/api/ai-status') {
+    return sendJson(res, 200, aiStatus());
+  }
+
   // AI 推薦：依使用者的敘述，推薦適合的項目並說明理由
   if (method === 'POST' && pathname === '/api/recommend') {
     const ip = (IS_PRODUCTION || SHARE) && (String(req.headers['cf-connecting-ip'] || '') || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '';
@@ -763,6 +820,7 @@ async function handleApi(req, res, url) {
       source: result.source,
       provider: result.provider || null,
       fallback: Boolean(result.fallback),
+      aiError: result.aiError || null,
       needMore: Boolean(result.needMore),
       total: result.total,
       items: result.items.map(({ g, reasons, cautions }) => ({ grant: toPublicGrant(g, user), reasons, cautions })),
@@ -907,6 +965,81 @@ async function handleApi(req, res, url) {
     return sendJson(res, 201, { ok: true });
   }
 
+  // ---------- 申請經驗 ----------
+  const expMatch = pathname.match(/^\/api\/grants\/([A-Za-z0-9_-]+)\/experiences$/);
+  if (expMatch && method === 'GET') {
+    const g = requireGrant(expMatch[1]);
+    const mine = user ? db.experiences.find((e) => e.grantId === g.id && e.userId === user.id) : null;
+    return sendJson(res, 200, {
+      items: approvedExperiences(g.id).map((e) => publicExperience(e, user)),
+      mine: mine ? publicExperience(mine, user) : null,
+    });
+  }
+  if (expMatch && method === 'POST') {
+    const me = requireUser(req);
+    const g = requireGrant(expMatch[1]);
+    const body = await readBody(req);
+    const result = str(body.result, 10);
+    const tip = str(body.tip, 500);
+    const difficulty = Number(body.difficulty);
+    if (!EXP_RESULTS.includes(result)) throw new HttpError(400, '請選擇申請結果');
+    if (tip.length < 10) throw new HttpError(400, '經驗分享至少寫 10 個字');
+    const record = {
+      grantId: g.id,
+      userId: me.id,
+      name: me.name,
+      showName: body.showName === true,
+      year: str(body.year, 10),
+      result,
+      difficulty: Number.isInteger(difficulty) && difficulty >= 1 && difficulty <= 5 ? difficulty : null,
+      timeline: str(body.timeline, 80),
+      tip,
+      status: 'pending', // 改過就要重新審核
+      createdAt: new Date().toISOString(),
+    };
+    const existing = db.experiences.find((e) => e.grantId === g.id && e.userId === me.id);
+    if (existing) Object.assign(existing, record);
+    else db.experiences.push({ id: crypto.randomUUID(), ...record });
+    save('experiences');
+    return sendJson(res, 201, { mine: publicExperience(existing || db.experiences[db.experiences.length - 1], me) });
+  }
+
+  // ---------- 管理員：審核經驗 ----------
+  if (pathname.startsWith('/api/admin/')) {
+    const me = requireUser(req);
+    if (!isAdmin(me)) throw new HttpError(403, '只有管理員可以使用');
+    const names = getGrants().byId;
+    if (method === 'GET' && pathname === '/api/admin/experiences') {
+      return sendJson(res, 200, {
+        items: [...db.experiences]
+          .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+          .map((e) => ({ ...publicExperience(e, me), realName: e.name, showName: e.showName, grantName: (names.get(e.grantId) || {}).name || e.grantId })),
+      });
+    }
+    const reviewMatch = pathname.match(/^\/api\/admin\/experiences\/([A-Za-z0-9-]+)$/);
+    if (method === 'POST' && reviewMatch) {
+      const body = await readBody(req);
+      const e = db.experiences.find((x) => x.id === reviewMatch[1]);
+      if (!e) throw new HttpError(404, '找不到這則經驗');
+      if (!['approve', 'reject'].includes(body.action)) throw new HttpError(400, '動作不正確');
+      e.status = body.action === 'approve' ? 'approved' : 'rejected';
+      e.reviewedAt = new Date().toISOString();
+      save('experiences');
+      return sendJson(res, 200, { ok: true, status: e.status });
+    }
+    if (method === 'GET' && pathname === '/api/admin/experiences/export') {
+      // 匯出所有已公開的經驗，上傳到 GitHub 的 data/experiences.json 就能永久保存
+      const out = approvedExperiences().map(({ status, curated, userId, reviewedAt, name, ...rest }) => (rest.showName ? { ...rest, name } : rest)); // 沒勾公開暱稱的就不匯出暱稱
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Content-Disposition': 'attachment; filename="experiences.json"',
+        'Cache-Control': 'no-store',
+      });
+      return res.end(JSON.stringify(out, null, 2));
+    }
+    throw new HttpError(404, '沒有這個 API');
+  }
+
   if (method === 'POST' && pathname === '/api/host-inquiries') {
     const body = await readBody(req);
     const org = str(body.org, 100);
@@ -942,7 +1075,7 @@ function serveStatic(res, pathname) {
   let relative;
   try {
     // 首頁是介紹頁，查詢平台在 /app
-    const ROUTES = { '/': 'intro.html', '/app': 'index.html', '/app/': 'index.html' };
+    const ROUTES = { '/': 'intro.html', '/app': 'index.html', '/app/': 'index.html', '/admin': 'admin.html' };
     relative = ROUTES[pathname] || decodeURIComponent(pathname).replace(/^\/+/, '');
   } catch {
     res.writeHead(400);
