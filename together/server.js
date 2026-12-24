@@ -1084,7 +1084,11 @@ function serveStatic(res, pathname) {
     res.writeHead(400);
     return res.end('Bad Request');
   }
-  const file = path.resolve(PUBLIC_DIR, relative);
+  let file = path.resolve(PUBLIC_DIR, relative);
+  // 標誌圖若直接放在 public/（沒有 logos 子資料夾），也找得到
+  if (/^logos\/[\w.-]+\.(png|jpg|svg|webp)$/.test(relative) && !fs.existsSync(file)) {
+    file = path.resolve(PUBLIC_DIR, path.basename(relative));
+  }
   if (!file.startsWith(PUBLIC_DIR + path.sep)) {
     res.writeHead(403);
     return res.end('Forbidden');
