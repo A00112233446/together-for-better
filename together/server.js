@@ -40,7 +40,7 @@ const GROUPS = {
 };
 // 資金性質：這幾種類型不是「無償現金」
 const CASH_BY_TYPE = { 非現金資源: 'noncash', 榮譽獎項: 'noncash', 股權投資: 'equity' };
-const CASH_LABELS = { grant: '有現金（獎金或補助，不用還）', noncash: '沒有現金（榮譽、獎品或資源）', equity: '創業投資（要出讓股份）' };
+const CASH_LABELS = { grant: '現金獎助（無須償還）', noncash: '非現金（榮譽、獎品或資源）', equity: '創業投資（需出讓股權）' };
 
 // 卡片封面照片（Unsplash，可免費使用）。資料裡有 image 欄位時改用官方宣傳圖
 const PHOTO = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=720&q=60`;
@@ -167,6 +167,9 @@ function normalizeGrant(g, index) {
     coverBg: groupInfo.cover,
     coverImage: safeUrl(g.image) || COVER_BY_GROUP[group] || COVER_BY_TYPE[String(g.fundingType || '')] || COVER_DEFAULT,
     hasOfficialImage: Boolean(safeUrl(g.image)),
+    // 主辦單位或活動的標誌（放在 public/logos/）；logoFit=cover 表示是活動宣傳圖，要滿版顯示
+    logo: /^\/logos\/[\w.-]+\.(png|jpg|svg|webp)$/.test(String(g.logo || '')) ? g.logo : safeUrl(g.logo) || '',
+    logoFit: g.logoFit === 'cover' ? 'cover' : 'contain',
     highlight: String(g.highlight || '').trim().slice(0, 60),
   };
 }
@@ -221,17 +224,17 @@ function amountInfo(g) {
   }
   if (g.fundingType === '榮譽獎項') {
     return g.amountMax
-      ? { amountTitle: '獎金', amountShort: '無獎金・得獎可另申請政府獎勵', amountLong: '無獎金（榮譽獎項）', extraNote: `主辦單位不發獎金。得獎後可另外向台灣政府申請獎勵，最高 ${amt}，需自行申請、另有審查。` }
+      ? { amountTitle: '獎金', amountShort: '無獎金・獲獎得申請政府獎勵', amountLong: '無獎金（榮譽獎項）', extraNote: `主辦單位不提供獎金。獲獎後得另向我國政府申請獎勵，最高 ${amt}，須自行提出申請並經審查。` }
       : { amountTitle: '獎金', amountShort: '無獎金（榮譽表揚）', amountLong: '無獎金，以榮譽表揚為主' };
   }
   if (g.cash === 'noncash') {
     const what = g.fundingType === '非現金資源' ? '資源' : '獎品';
     return g.amountMax
-      ? { amountTitle: `${what}價值（非現金）`, amountShort: `非現金・價值 ${amt}`, amountLong: `價值 ${amt}（不是現金）` }
+      ? { amountTitle: `${what}價值（非現金）`, amountShort: `非現金・價值 ${amt}`, amountLong: `價值 ${amt}（非現金）` }
       : { amountTitle: what, amountShort: `非現金${what}`, amountLong: `非現金${what}，內容依計畫安排` };
   }
   if (g.cash === 'equity') {
-    return { amountTitle: '投資金額（要出讓股份）', amountShort: known ? `創業投資・${amt}` : '創業投資', amountLong: known ? `${amt}（要出讓股份，不是送的錢）` : '要出讓股份，不是送的錢' };
+    return { amountTitle: '投資金額（需出讓股權）', amountShort: known ? `創業投資・${amt}` : '創業投資', amountLong: known ? `${amt}（需出讓股權，非無償補助）` : '需出讓股權，非無償補助' };
   }
   if (!known) return { amountTitle: '最高金額', amountShort: unknownText, amountLong: `${unknownText}，請看說明` };
   if (!g.amountMax) return { amountTitle: '最高金額', amountShort: '金額未公布', amountLong: '金額未公布' };
@@ -809,10 +812,10 @@ async function handleApi(req, res, url) {
     const now = Date.now();
     const rec = recommendHits.get(ip);
     if (!rec || now - rec.first > 10 * 60 * 1000) recommendHits.set(ip, { first: now, count: 1 });
-    else if (++rec.count > 30) throw new HttpError(429, '推薦次數太多了，請 10 分鐘後再試');
+    else if (++rec.count > 30) throw new HttpError(429, '推薦次數已達上限，請於 10 分鐘後再試');
     const body = await readBody(req);
     const text = str(body.text, 600);
-    if (text.length < 4) throw new HttpError(400, '請多寫一點你的情況，例如身分、科系、想做的事');
+    if (text.length < 4) throw new HttpError(400, '請補充身分、科系或申請需求等資訊');
     const result = await recommend(text, { list: getGrants().list, daysLeft });
     return sendJson(res, 200, {
       chips: result.chips,
@@ -983,7 +986,7 @@ async function handleApi(req, res, url) {
     const tip = str(body.tip, 500);
     const difficulty = Number(body.difficulty);
     if (!EXP_RESULTS.includes(result)) throw new HttpError(400, '請選擇申請結果');
-    if (tip.length < 10) throw new HttpError(400, '經驗分享至少寫 10 個字');
+    if (tip.length < 10) throw new HttpError(400, '經驗內容至少 10 個字');
     const record = {
       grantId: g.id,
       userId: me.id,

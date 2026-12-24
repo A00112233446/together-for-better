@@ -11,7 +11,7 @@ const LEVELS = ['高中職', '大學', '研究所'];
 const DEPARTMENTS = ['醫學系', '牙醫學系', '藥學系', '護理學系', '其他醫藥衛生科系', '其他科系'];
 const IDENTITIES = ['清寒/經濟弱勢', '原住民'];
 const CITIES = ['臺北', '新北', '桃園', '臺中', '臺南', '高雄', '基隆', '新竹', '苗栗', '彰化', '南投', '雲林', '嘉義', '屏東', '宜蘭', '花蓮', '臺東', '澎湖', '金門', '連江'];
-const GOALS = ['獎學金', '比賽', '研究', '出國', '創業', '社會參與', '創作', '辦活動'];
+const GOALS = ['獎學金', '競賽', '研究', '出國', '創業', '社會參與', '創作', '辦活動'];
 const TOPICS = ['醫療', 'AI', '程式', '資安', '數據', '設計', '攝影', '影片', '寫作', '商業', '永續', '海洋', '觀光', '藝術'];
 
 // 主題 → 資料裡會出現的字
@@ -35,7 +35,7 @@ const TOPIC_WORDS = {
 // 目標 → 判斷一筆資料符不符合
 const GOAL_TESTS = {
   獎學金: (g, h) => g.fundingType === '獎學金' || h.includes('助學金'),
-  比賽: (g) => ['競賽獎金', '榮譽獎項'].includes(g.fundingType),
+  競賽: (g) => ['競賽獎金', '榮譽獎項'].includes(g.fundingType),
   研究: (g, h) => ['研究', '論文', '專題'].some((w) => h.replace(/研究(人員|員|所|生|機構|院)/g, '').includes(w)),
   出國: (g, h) => ['海外', '出國', '研修', '見習', '交換', '國際青年', '築夢'].some((w) => h.includes(w)),
   創業: (g, h) => ['創業', '新創', '社會企業'].some((w) => h.includes(w)),
@@ -100,8 +100,8 @@ function ruleProfile(text) {
 
   if (has('研究所', '碩士', '博士', '研究生', '碩一', '碩二', '博一')) p.level = '研究所';
   else if (has('高中', '高職', '高一', '高二', '高三')) p.level = '高中職';
-  else if (has('大學', '大專', '大一', '大二', '大三', '大四', '大五', '大六', '大七', '系', '學院', '醫學生')) p.level = '大學';
-  const yearMatch = t.match(/大([一二三四五六七])/);
+  else if (has('大學', '大專', '年級', '大一', '大二', '大三', '大四', '大五', '大六', '大七', '系', '學院', '醫學生')) p.level = '大學';
+  const yearMatch = t.match(/大([一二三四五六七])/) || t.match(/([一二三四五六七])年級/);
   if (yearMatch) p.year = '一二三四五六七'.indexOf(yearMatch[1]) + 1;
 
   if (has('牙醫')) p.department = '牙醫學系';
@@ -116,14 +116,16 @@ function ruleProfile(text) {
   if (has('清寒', '低收', '中低收', '弱勢', '單親', '隔代', '家境', '經濟困難', '經濟不好', '經濟狀況', '吃緊', '經濟壓力', '經濟負擔', '沒什麼錢', '缺錢', '繳不起', '學貸', '打工賺學費')) p.identities.push('清寒/經濟弱勢');
   if (has('原住民', '原民')) p.identities.push('原住民');
 
-  for (const city of CITIES) if (t.includes(norm(city))) p.cities.push(city);
+  // 學校名稱裡的縣市（例如「臺北醫學大學」）不算設籍地
+  const tNoSchool = SCHOOL_ALIASES.flatMap(([name, words]) => [name, ...words]).reduce((acc, w) => acc.split(norm(w)).join(' '), t);
+  for (const city of CITIES) if (tNoSchool.includes(norm(city))) p.cities.push(city);
 
   if (has('團隊', '組隊', '我們', '隊友', '同學一起', '跟朋友')) p.team = '團隊';
   else if (has('一個人', '個人', '自己')) p.team = '個人';
 
   const goalWords = {
     獎學金: ['獎學金', '助學金', '學費', '生活費', '補貼', '缺錢', '需要錢'],
-    比賽: ['比賽', '競賽', '黑客松', '徵件', '挑戰賽', '參賽', '得獎'],
+    競賽: ['比賽', '競賽', '黑客松', '徵件', '挑戰賽', '參賽', '得獎'],
     研究: ['研究', '論文', '實驗室', '專題', '發表', 'paper'],
     出國: ['出國', '海外', '交換', '見習', '國外', '國際交流', '遊學'],
     創業: ['創業', '新創', '開公司', '商業模式'],
@@ -274,71 +276,71 @@ function scoreGrant(g, p, daysLeft) {
   // 學校限制
   const schoolOnly = (g.schools || []).filter((s) => SCHOOL_ALIASES.some(([name]) => name === s));
   if (schoolOnly.length) {
-    if (p.school && schoolOnly.includes(p.school)) { score += 4; relevant += 2; reasons.push(`限${p.school}學生，你符合`); }
+    if (p.school && schoolOnly.includes(p.school)) { score += 4; relevant += 2; reasons.push(`限${p.school}學生申請，條件相符`); }
     else if (p.school) return null;
-    else { score -= 2; cautions.push(`只限${schoolOnly.join('、')}學生`); }
+    else { score -= 2; cautions.push(`限${schoolOnly.join('、')}學生申請`); }
   }
   // 科系限制
   const deptOnly = (g.departments || []).filter((d) => d !== '不限');
   if (deptOnly.length) {
-    if (p.department && deptOnly.includes(p.department)) { score += 4; relevant += 2; reasons.push(`專門給${deptOnly.join('、')}學生`); }
+    if (p.department && deptOnly.includes(p.department)) { score += 4; relevant += 2; reasons.push(`專為${deptOnly.join('、')}學生設置`); }
     else if (p.department) return null;
-    else { score -= 2; cautions.push(`只限${deptOnly.join('、')}學生`); }
+    else { score -= 2; cautions.push(`限${deptOnly.join('、')}學生申請`); }
   } else if (g.group === 'MED' && MED_DEPTS.includes(p.department)) {
-    score += 2; relevant += 1; reasons.push('醫學相關科系適合參加');
+    score += 2; relevant += 1; reasons.push('適合醫學相關科系參加');
   }
 
   // 身分限制
   const ids = g.identities || [];
   if (ids.includes('清寒/經濟弱勢')) {
-    if (p.identities.includes('清寒/經濟弱勢')) { score += 3; relevant += 2; reasons.push('給經濟上需要協助的學生'); }
-    else { score -= 4; cautions.push('需要清寒或經濟弱勢資格'); }
+    if (p.identities.includes('清寒/經濟弱勢')) { score += 3; relevant += 2; reasons.push('提供經濟需要協助之學生申請'); }
+    else { score -= 4; cautions.push('須具清寒或經濟弱勢資格'); }
   }
   if (ids.includes('原住民')) {
-    if (p.identities.includes('原住民')) { score += 3; relevant += 1; reasons.push('有原住民學生名額'); }
-    else { score -= 4; cautions.push('需要原住民身分'); }
+    if (p.identities.includes('原住民')) { score += 3; relevant += 1; reasons.push('設有原住民學生名額'); }
+    else { score -= 4; cautions.push('須具原住民身分'); }
   }
   if (ids.includes('在地設籍')) {
     const text = norm(`${g.name} ${g.highlight}`);
     const cities = CITIES.filter((c) => text.includes(norm(c)) || (c === '臺北' && text.includes('萬華')));
     const hit = cities.filter((c) => p.cities.includes(c));
-    if (hit.length) { score += 2; relevant += 1; reasons.push(`你在${hit.join('、')}，符合設籍條件`); }
+    if (hit.length) { score += 2; relevant += 1; reasons.push(`符合${hit.join('、')}設籍條件`); }
     else { score -= 3; cautions.push(cities.length ? `限設籍${cities.join('、')}` : '有設籍地區限制'); }
   }
-  if (ids.includes('其他條件（見說明）')) cautions.push('有其他資格條件，請看說明');
+  if (ids.includes('其他條件（見說明）')) cautions.push('另有資格條件，詳見說明');
 
   // 學制
-  if (p.level === '大學' && /碩博士|研究生/.test(g.highlight || '') && !/大專|大學/.test(g.highlight || '')) { score -= 3; cautions.push('主要給研究生'); }
-  if (p.level === '研究所' && (g.years || []).some((y) => /^大[一二三四五六七]$/.test(y))) { score -= 2; cautions.push('主要給大學部'); }
+  if (p.level === '大學' && /碩博士|研究生/.test(g.highlight || '') && !/大專|大學/.test(g.highlight || '')) { score -= 3; cautions.push('主要對象為研究生'); }
+  if (p.level === '研究所' && (g.years || []).some((y) => /^大[一二三四五六七]$/.test(y))) { score -= 2; cautions.push('主要對象為大學部學生'); }
   const yearsListed = (g.years || []).filter((y) => /^大[一二三四五六七]$/.test(y));
   if (p.year && yearsListed.length && !yearsListed.includes(`大${'一二三四五六七'[p.year - 1]}`)) { score -= 3; cautions.push(`限${yearsListed.join('、')}`); }
 
   // 想做的事
   for (const goal of p.goals) {
-    if (GOAL_TESTS[goal](g, h)) { score += 3; relevant += 2; reasons.push(`符合你想找的「${goal}」`); }
+    if (GOAL_TESTS[goal](g, h)) { score += 3; relevant += 2; reasons.push(`符合「${goal}」需求`); }
   }
   // 主題
   const topicHits = p.topics.filter((t) => TOPIC_WORDS[t].some((w) => h.includes(norm(w))));
-  if (topicHits.length) { score += 2 * Math.min(topicHits.length, 2); relevant += topicHits.length; reasons.push(`和你有興趣的${topicHits.join('、')}相關`); }
+  if (topicHits.length) { score += 2 * Math.min(topicHits.length, 2); relevant += topicHits.length; reasons.push(`與${topicHits.join('、')}主題相關`); }
 
   // 個人或團隊
   const apps = g.applicants || [];
   const teamOk = apps.some((a) => a.includes('團隊'));
   const soloOk = apps.includes('個人');
   if (p.team === '團隊' && teamOk) score += 1;
-  if (p.team === '個人' && !soloOk && teamOk) { score -= 2; cautions.push('需要組隊報名'); }
+  if (p.team === '個人' && !soloOk && teamOk) { score -= 2; cautions.push('須組隊報名'); }
   if (p.team === '團隊' && !teamOk && soloOk) cautions.push('以個人名義申請');
 
   // 時間
   const left = daysLeft(g.deadline);
   if (left !== null && left < 0) {
     if (p.openOnly) return null;
-    score -= 2; cautions.push('今年已截止，可以準備下一屆');
+    score -= 2; cautions.push('本年度已截止，可預先準備下一屆');
   } else if (left !== null) {
-    score += 1; reasons.push(left <= 30 ? `還有 ${left} 天截止，要快` : `還可以申請（剩 ${left} 天）`);
+    score += 1; reasons.push(left <= 30 ? `距截止日剩 ${left} 天` : `目前開放申請（剩 ${left} 天）`);
   }  // 沒有明確截止日的，畫面上的截止欄會顯示時程說明
 
-  if (g.isCategory) { score -= 0.5; cautions.push('這是同類比賽的整理，要再找個別賽事'); }
+  if (g.isCategory) { score -= 0.5; cautions.push('此為同類競賽彙整，需另行查詢個別賽事'); }
   if (g.verifiedAt) score += 0.5;
 
   return { score, relevant, reasons, cautions: cautions.slice(0, 3) };
@@ -349,11 +351,11 @@ function describeProfile(p) {
   if (p.school) chips.push(p.school);
   if (p.department) chips.push(p.department);
   if (p.level) chips.push(p.year ? `${p.level}${'一二三四五六七'[p.year - 1]}年級` : p.level);
-  chips.push(...p.identities, ...p.cities.map((c) => `設籍或住在${c}`));
-  if (p.team) chips.push(p.team === '團隊' ? '想組隊' : '個人申請');
-  chips.push(...p.goals.map((g) => `想找：${g}`));
-  chips.push(...p.topics.map((t) => `興趣：${t}`));
-  if (p.openOnly) chips.push('只看還能申請的');
+  chips.push(...p.identities, ...p.cities.map((c) => `設籍／居住：${c}`));
+  if (p.team) chips.push(p.team === '團隊' ? '團隊申請' : '個人申請');
+  chips.push(...p.goals.map((g) => `需求：${g}`));
+  chips.push(...p.topics.map((t) => `主題：${t}`));
+  if (p.openOnly) chips.push('僅限開放申請中');
   return chips;
 }
 
