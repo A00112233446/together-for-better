@@ -264,24 +264,24 @@
         <div class="space-y-1">
           <div class="inline-flex items-center gap-2 text-sky-300 text-xs font-extrabold tracking-wider uppercase">
             <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
-            <span>AI 推薦 ・ 說說你的情況</span>
+            <span>AI 推薦 ・ 依申請條件媒合</span>
           </div>
           <h2 class="text-base sm:text-lg font-black text-white">
-            告訴我們你是誰、想做什麼，幫你挑出適合的獎學金、補助和比賽
+            輸入身分、科系與申請需求，系統將依各項目的申請條件推薦適合的獎學金、補助與競賽
           </h2>
         </div>
 
         <!-- Example Prompts -->
         <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <span class="text-sky-200/80 font-medium">試試範例：</span>
-          <button onclick="fillAndRunSmartPrompt('我是北醫醫學系大二，想找可以做研究或出國見習的機會')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-sky-500/40 border border-white/15 text-sky-100 transition">
-            「醫學系大二想做研究、出國見習」
+          <span class="text-sky-200/80 font-medium">範例：</span>
+          <button onclick="fillAndRunSmartPrompt('臺北醫學大學醫學系二年級，尋找研究補助或海外見習機會')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-sky-500/40 border border-white/15 text-sky-100 transition">
+            「醫學系二年級・研究與海外見習」
           </button>
-          <button onclick="fillAndRunSmartPrompt('我家是低收入戶，現在讀大三，想找可以補貼生活費的獎學金')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-sky-500/40 border border-white/15 text-sky-100 transition">
-            「低收入戶大三生找獎學金」
+          <button onclick="fillAndRunSmartPrompt('低收入戶，大學三年級，尋找可補貼生活費之獎學金')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-sky-500/40 border border-white/15 text-sky-100 transition">
+            「低收入戶・三年級・生活費獎學金」
           </button>
-          <button onclick="fillAndRunSmartPrompt('我們三個同學對 AI 和醫療有興趣，想組隊參加比賽')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-sky-500/40 border border-white/15 text-sky-100 transition">
-            「三人組隊找 AI 醫療比賽」
+          <button onclick="fillAndRunSmartPrompt('三人學生團隊，關注 AI 與醫療應用，擬參加競賽')" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-sky-500/40 border border-white/15 text-sky-100 transition">
+            「三人團隊・AI 醫療競賽」
           </button>
         </div>
       </div>
@@ -295,14 +295,14 @@
             rows="2"
             maxlength="600"
             aria-label="描述你的情況"
-            placeholder="例如：我是北醫醫學系大二，家裡經濟比較吃緊，對 AI 有興趣，想找能做研究或參加比賽的機會"
+            placeholder="例如：臺北醫學大學醫學系二年級，家庭經濟負擔較重，關注 AI 應用，希望尋找研究補助或競賽機會"
             onkeydown="if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); handleAISmartFilter(event); }"
             class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/95 text-navy-900 placeholder-slate-400 text-xs sm:text-sm font-medium leading-relaxed resize-none focus:outline-none focus:ring-2 focus:ring-sky-400"
           ></textarea>
         </div>
         <button id="aiSmartBtn" type="submit" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shrink-0 shadow-sm">
           <i id="aiSmartIcon" class="fa-solid fa-bolt"></i>
-          <span id="aiSmartBtnText">幫我推薦</span>
+          <span id="aiSmartBtnText">取得推薦</span>
         </button>
       </form>
 
@@ -322,19 +322,19 @@
     <section id="recPanel" class="hidden mb-7 bg-white rounded-2xl border border-sky-100 p-4 sm:p-5 shadow-2xs" aria-live="polite">
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div class="min-w-0">
-          <h2 class="text-base sm:text-lg font-black text-navy-900">為你推薦</h2>
-          <p class="text-xs text-slate-500 mt-1">我們從你的描述讀到：</p>
+          <h2 class="text-base sm:text-lg font-black text-navy-900">推薦結果</h2>
+          <p class="text-xs text-slate-500 mt-1">系統解析之申請條件：</p>
           <div id="recChips" class="mt-2 flex flex-wrap gap-1.5"></div>
           <p id="recSource" class="mt-2 text-[11px] text-slate-400"></p>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <button id="recFilterBtn" onclick="applySmartFilter()" class="px-3 py-1.5 rounded-lg border border-sky-200 hover:border-sky-400 text-sky-700 text-xs font-bold transition">用篩選看更多</button>
+          <button id="recFilterBtn" onclick="applySmartFilter()" class="px-3 py-1.5 rounded-lg border border-sky-200 hover:border-sky-400 text-sky-700 text-xs font-bold transition">以篩選條件檢視全部</button>
           <button onclick="closeRecPanel()" aria-label="關閉推薦" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-navy-900 transition"><i class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
       <p id="recSummary" class="mt-4 text-sm font-bold text-navy-900"></p>
       <div id="recList" class="mt-3 space-y-3"></div>
-      <p class="mt-4 text-[11px] text-slate-400 leading-relaxed">推薦是依你的描述和每筆資料的申請條件計算出來的，理由都來自資料本身。申請前請再看官方公告確認資格。</p>
+      <p class="mt-4 text-[11px] text-slate-400 leading-relaxed">推薦依使用者描述與各項目之申請條件計算，所列理由皆取自資料內容。實際資格以主辦單位公告為準。</p>
     </section>
 
     <!-- 篩選控制卡（選項由後端 /api/grants/meta 產生，結果由 /api/grants 回傳） -->
@@ -372,7 +372,7 @@
           <label for="filterCash" class="block text-[11px] font-bold text-slate-500 mb-1">
             <i class="fa-solid fa-coins text-sky-600 mr-1"></i>資金性質
           </label>
-          <p class="text-[10px] text-slate-400 mb-1.5">拿到的是不是現金</p>
+          <p class="text-[10px] text-slate-400 mb-1.5">獎助形式</p>
           <select id="filterCash" onchange="setFilter('cash', this.value)" class="w-full bg-white px-2.5 py-1.5 rounded-lg border border-sky-200/80 text-xs font-bold text-navy-900 focus:outline-none focus:border-sky-500 cursor-pointer"></select>
         </div>
 
@@ -642,7 +642,10 @@
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-400">
-        <p>© 2026 益起出發 Together For better. All Rights Reserved.</p>
+        <div>
+          <p>© 2026 益起出發 Together For better. All Rights Reserved.</p>
+          <p class="mt-1 text-[11px] text-slate-500">各單位標誌之商標及著作權屬原權利人所有，僅用於識別主辦單位。部分照片來自 Unsplash。</p>
+        </div>
         <div class="flex items-center gap-4">
           <a href="#competitions-section" class="hover:text-sky-300 transition">找比賽與獎助</a>
           <a href="#b2b-section" class="hover:text-sky-300 transition">主辦單位方案</a>
@@ -692,6 +695,7 @@
 
         <!-- Header Cover -->
         <div id="modalCover" class="h-44 sm:h-52 p-6 relative flex flex-col justify-between text-white bg-navy-900 bg-cover bg-center">
+          <img id="modalLogo" alt="" class="hidden absolute right-5 bottom-5 z-10 h-12 sm:h-14 max-w-[38%] object-contain bg-white rounded-xl px-3 py-2 shadow-md" />
           <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/50 to-navy-950/25 pointer-events-none"></div>
           <div class="flex items-center justify-between relative z-10 gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -752,7 +756,7 @@
                 <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-sky-600 uppercase tracking-wider">
                   <i class="fa-solid fa-wand-magic-sparkles"></i> Application Helper
                 </span>
-                <h3 class="text-sm sm:text-base font-black text-navy-900 mt-0.5">申請小幫手：資格檢查、準備方向、過來人經驗</h3>
+                <h3 class="text-sm sm:text-base font-black text-navy-900 mt-0.5">申請小幫手：資格檢查、準備方向、申請經驗</h3>
               </div>
               <div class="flex flex-wrap gap-2">
                 <button onclick="runFitCheck()" class="px-3.5 py-2 rounded-xl bg-white hover:bg-sky-100 text-navy-900 border border-sky-200 font-bold text-xs transition inline-flex items-center gap-1.5 shadow-2xs">
@@ -761,14 +765,14 @@
                 </button>
                 <button onclick="runGuide()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-sky-600 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-2xs">
                   <i class="fa-solid fa-compass text-sky-300"></i>
-                  <span>2. 引導我準備</span>
+                  <span>2. 準備方向</span>
                 </button>
               </div>
             </div>
 
             <div class="mt-3">
               <input id="helperFocusInput" type="text" maxlength="100"
-                placeholder="選填：你想做的主題或你的專長（例如：網頁架設、偏鄉衛教），引導問題會依這個調整"
+                placeholder="選填：擬投入之主題或專長（例如：網頁架設、偏鄉衛教），準備方向將依此調整"
                 class="w-full px-3 py-2 rounded-xl bg-white border border-sky-200 text-xs text-navy-900 placeholder-slate-400 focus:outline-none focus:border-sky-500" />
             </div>
 
@@ -785,21 +789,21 @@
               </div>
             </div>
 
-            <!-- 過來人經驗：申請過的人分享，審核後公開 -->
+            <!-- 申請經驗：申請者分享，審核後公開 -->
             <div id="expSection" class="mt-5 pt-4 border-t border-sky-100">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <h4 class="text-sm font-black text-navy-900 flex items-center gap-1.5">
-                  <i class="fa-solid fa-people-arrows text-sky-500"></i> 過來人經驗 <span id="expCount" class="text-slate-400 font-bold"></span>
+                  <i class="fa-solid fa-people-arrows text-sky-500"></i> 申請經驗分享 <span id="expCount" class="text-slate-400 font-bold"></span>
                 </h4>
                 <button id="expShareBtn" onclick="toggleExpForm()" class="px-3 py-1.5 rounded-lg border border-sky-200 hover:border-sky-400 bg-white text-sky-700 font-bold text-xs transition">
-                  <i class="fa-solid fa-pen mr-1"></i>分享我的申請經驗
+                  <i class="fa-solid fa-pen mr-1"></i>提供申請經驗
                 </button>
               </div>
               <div id="expMine" class="hidden mt-2 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-800"></div>
               <div id="expList" class="mt-3 space-y-2.5"></div>
 
               <form id="expForm" onsubmit="submitExperience(event)" class="hidden mt-3 p-4 rounded-xl bg-white border border-sky-200 space-y-3 text-xs">
-                <p class="text-slate-500">寫下你實際申請的過程，幫學弟妹少走一點冤枉路。送出後會先經過審核，通過才會公開。</p>
+                <p class="text-slate-500">請依實際申請情形填寫，供後續申請者參考。內容經審核通過後公開。</p>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   <label class="block"><span class="font-bold text-slate-600">申請結果 *</span>
                     <select id="expResult" required class="mt-1 w-full px-2.5 py-2 rounded-lg border border-sky-200 bg-white text-navy-900">
@@ -812,14 +816,14 @@
                       <option value="">不評分</option><option value="1">1 很簡單</option><option value="2">2 簡單</option><option value="3">3 普通</option><option value="4">4 有點難</option><option value="5">5 很難</option>
                     </select></label>
                 </div>
-                <label class="block"><span class="font-bold text-slate-600">實際花了多久</span>
-                  <input id="expTimeline" maxlength="80" placeholder="例如：準備 3 週，送件後 2 個月公布、再 1 個月撥款" class="mt-1 w-full px-2.5 py-2 rounded-lg border border-sky-200 text-navy-900" /></label>
-                <label class="block"><span class="font-bold text-slate-600">給下一個人的建議 *</span>
-                  <textarea id="expTip" required minlength="10" maxlength="500" rows="4" placeholder="例如：審查很看重預算表是否合理；推薦信要提早兩週請老師寫；面試會問計畫怎麼延續" class="mt-1 w-full px-2.5 py-2 rounded-lg border border-sky-200 text-navy-900 resize-y"></textarea></label>
-                <label class="inline-flex items-center gap-2 text-slate-600"><input id="expShowName" type="checkbox" class="accent-sky-600" />公開顯示我的暱稱（不勾就顯示「匿名」）</label>
+                <label class="block"><span class="font-bold text-slate-600">實際時程</span>
+                  <input id="expTimeline" maxlength="80" placeholder="例如：準備期 3 週；送件後 2 個月公布結果，1 個月後撥款" class="mt-1 w-full px-2.5 py-2 rounded-lg border border-sky-200 text-navy-900" /></label>
+                <label class="block"><span class="font-bold text-slate-600">申請建議 *</span>
+                  <textarea id="expTip" required minlength="10" maxlength="500" rows="4" placeholder="例如：審查著重預算編列之合理性；推薦信宜提前兩週請託；面試會詢問計畫之延續性" class="mt-1 w-full px-2.5 py-2 rounded-lg border border-sky-200 text-navy-900 resize-y"></textarea></label>
+                <label class="inline-flex items-center gap-2 text-slate-600"><input id="expShowName" type="checkbox" class="accent-sky-600" />公開顯示暱稱（未勾選則顯示為「匿名」）</label>
                 <div class="flex justify-end gap-2">
                   <button type="button" onclick="toggleExpForm(false)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 font-bold">取消</button>
-                  <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-bold">送出審核</button>
+                  <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-600 text-white font-bold">送出</button>
                 </div>
               </form>
             </div>
@@ -1317,10 +1321,10 @@
         if (g.deadlineNote) return g.deadlineNote; // 例如「經費用罄截止」
         return long ? '未公布，請以官方公告為準' : '截止日依官方公告';
       }
-      if (long && g.deadlineNote && g.status !== 'closed') return `${g.deadlineNote}（還有 ${g.daysLeft} 天）`;
+      if (long && g.deadlineNote && g.status !== 'closed') return `${g.deadlineNote}（剩 ${g.daysLeft} 天）`;
       if (g.status === 'closed') return `已截止（${g.deadline}）`;
       if (g.daysLeft === 0) return `今天截止（${g.deadline}）`;
-      return long ? `${g.deadline}（還有 ${g.daysLeft} 天）` : `還有 ${g.daysLeft} 天`;
+      return long ? `${g.deadline}（剩 ${g.daysLeft} 天）` : `剩 ${g.daysLeft} 天`;
     }
 
     function deadlineClass(g) {
@@ -1334,6 +1338,53 @@
       if (clean.length === 0) return '不限';
       return clean.slice(0, n).join('、') + (clean.length > n ? '等' : '');
     };
+
+    // ---------- 卡片封面：有主辦單位標誌就顯示標誌，沒有就用分類照片 ----------
+    const favIcon = (g) => `<i class="${g.isFavorite ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart text-sm"></i>`;
+    const verifiedTag = (g) => g.verifiedAt ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/90 text-white text-[10px] font-extrabold">已查證</span>` : '';
+    const hasLogo = (g) => Boolean(g.logo) && g.logoFit !== 'cover';
+    function coverPhoto(g) {
+      return g.logo && g.logoFit === 'cover' ? g.logo : g.coverImage;
+    }
+
+    function gridCover(g) {
+      const tags = (dark) => `
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-1 rounded-lg ${dark ? 'bg-white/20 backdrop-blur-xs text-white' : 'bg-navy-900 text-white'} text-xs font-bold">${esc(g.fundingType)}</span>
+                  <span class="px-2 py-0.5 rounded-lg ${dark ? 'bg-navy-950/50 text-sky-200' : 'bg-slate-100 text-slate-600'} text-[10px] font-bold">${esc(g.groupLabel)}</span>
+                  ${verifiedTag(g)}
+                  ${g.isCategory ? `<span class="px-2 py-0.5 rounded-lg ${dark ? 'bg-white/90' : 'bg-slate-100'} text-navy-900 text-[10px] font-extrabold">類別導覽・非單一賽事</span>` : ''}
+                  ${g.status === 'closed' ? '<span class="px-2 py-0.5 rounded-lg bg-amber-500/90 text-navy-950 text-[10px] font-extrabold">已截止</span>' : ''}
+                </div>
+                <button onclick="event.stopPropagation(); toggleFav(${arg(g.id)})" aria-label="收藏" class="w-8 h-8 rounded-full ${dark ? 'bg-black/25 hover:bg-white text-white' : 'bg-slate-100 hover:bg-rose-50 text-slate-500'} hover:text-rose-500 flex items-center justify-center transition shrink-0">
+                  ${favIcon(g)}
+                </button>`;
+      if (hasLogo(g)) {
+        return `
+            <div class="h-36 bg-white border-b border-slate-100 p-4 relative flex flex-col justify-between overflow-hidden">
+              <img src="${esc(g.logo)}" alt="${esc(g.organization)} 標誌" loading="lazy" class="absolute left-0 right-0 top-11 bottom-7 m-auto max-h-14 max-w-[72%] object-contain" />
+              <div class="flex items-start justify-between relative z-10 gap-2">${tags(false)}</div>
+              <span class="relative z-10 text-[11px] text-slate-500 font-medium truncate">${esc(g.organization)}</span>
+            </div>`;
+      }
+      return `
+            <div class="h-36 bg-gradient-to-br ${esc(g.coverBg)} bg-cover bg-center p-4 relative flex flex-col justify-between overflow-hidden" style="background-image:url('${esc(coverPhoto(g))}')">
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/50 to-navy-950/25 pointer-events-none"></div>
+              <div class="flex items-start justify-between relative z-10 gap-2">${tags(true)}</div>
+              <span class="relative z-10 text-[11px] text-sky-100 font-medium truncate">${esc(g.organization)}</span>
+            </div>`;
+    }
+
+    function thumbCover(g, sizeClass, extra = '') {
+      if (hasLogo(g)) {
+        return `<div class="${sizeClass} bg-white border border-slate-200 shrink-0 relative flex items-center justify-center overflow-hidden">
+              ${extra}<img src="${esc(g.logo)}" alt="${esc(g.organization)} 標誌" loading="lazy" class="max-h-[60%] max-w-[80%] object-contain" />
+            </div>`;
+      }
+      return `<div class="${sizeClass} bg-navy-900 bg-cover bg-center shrink-0 relative overflow-hidden" style="background-image:url('${esc(coverPhoto(g))}')">
+              <div class="absolute inset-0 bg-navy-950/25"></div>${extra}
+            </div>`;
+    }
 
     function renderResults() {
       const data = lastResult;
@@ -1355,29 +1406,13 @@
       $('paginationBar').classList.remove('hidden');
       renderPagination();
 
-      const favIcon = (g) => `<i class="${g.isFavorite ? 'fa-solid text-rose-500' : 'fa-regular'} fa-heart text-sm"></i>`;
-      const verifiedTag = (g) => g.verifiedAt ? `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/90 text-white text-[10px] font-extrabold">已查證</span>` : '';
       const trackerTag = (g) => g.tracker ? `<span class="px-2 py-0.5 rounded-md bg-navy-900 text-sky-200 text-[10px] font-bold">追蹤中：${esc(g.tracker.status)}</span>` : '';
 
       if (state.viewMode === 'grid') {
         grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6';
         grid.innerHTML = data.items.map((g) => `
           <article onclick="openDetailModal(${arg(g.id)})" class="cursor-pointer group bg-white rounded-2xl border border-sky-100 hover:border-sky-400 shadow-2xs hover:shadow-lg hover:shadow-sky-900/5 transition-all duration-200 overflow-hidden flex flex-col justify-between">
-            <div class="h-36 bg-gradient-to-br ${esc(g.coverBg)} bg-cover bg-center p-4 relative flex flex-col justify-between overflow-hidden" style="background-image:url('${esc(g.coverImage)}')">
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/50 to-navy-950/25 pointer-events-none"></div>
-              <div class="flex items-start justify-between relative z-10 gap-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="px-2.5 py-1 rounded-lg bg-white/20 backdrop-blur-xs text-white text-xs font-bold">${esc(g.fundingType)}</span>
-                  <span class="px-2 py-0.5 rounded-lg bg-navy-950/50 text-sky-200 text-[10px] font-bold">${esc(g.groupLabel)}</span>
-                  ${verifiedTag(g)}
-                  ${g.isCategory ? '<span class="px-2 py-0.5 rounded-lg bg-white/90 text-navy-900 text-[10px] font-extrabold">類別導覽・非單一賽事</span>' : ''}
-                  ${g.status === 'closed' ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/90 text-navy-950 text-[10px] font-extrabold">已截止</span>` : ''}
-                </div>
-                <button onclick="event.stopPropagation(); toggleFav(${arg(g.id)})" aria-label="收藏" class="w-8 h-8 rounded-full bg-black/25 hover:bg-white text-white hover:text-rose-500 flex items-center justify-center transition shrink-0">
-                  ${favIcon(g)}
-                </button>
-              </div>
-              <span class="relative z-10 text-[11px] text-sky-100 font-medium truncate">${esc(g.organization)}</span>
+            ${gridCover(g)}
             </div>
 
             <div class="p-5 flex-1 flex flex-col justify-between">
@@ -1414,10 +1449,7 @@
         grid.className = 'space-y-3.5';
         grid.innerHTML = data.items.map((g) => `
           <article onclick="openDetailModal(${arg(g.id)})" class="cursor-pointer group bg-white rounded-2xl border border-sky-100 hover:border-sky-400 p-3.5 sm:p-4 shadow-2xs hover:shadow-md transition flex items-center gap-4">
-            <div class="w-24 h-20 sm:w-36 sm:h-24 rounded-xl bg-gradient-to-br ${esc(g.coverBg)} bg-cover bg-center shrink-0 relative flex items-center justify-center overflow-hidden" style="background-image:url('${esc(g.coverImage)}')">
-              <div class="absolute inset-0 bg-navy-950/30"></div>
-              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/35 text-white text-[10px] font-bold">${esc(g.fundingType)}</span>
-            </div>
+            ${thumbCover(g, 'w-24 h-20 sm:w-36 sm:h-24 rounded-xl')}
             <div class="flex-1 min-w-0">
               <div class="flex items-start justify-between gap-2">
                 <h3 class="text-sm sm:text-base font-bold text-navy-900 group-hover:text-sky-600 transition line-clamp-1">${esc(g.name)}</h3>
@@ -1624,11 +1656,11 @@
     async function handleAISmartFilter(e) {
       if (e && e.preventDefault) e.preventDefault();
       const prompt = $('aiPromptInput').value.trim();
-      if (!prompt) return showToast('先說說你的情況，例如身分、科系、想做的事');
+      if (!prompt) return showToast('請輸入身分、科系或申請需求');
 
       const btnText = $('aiSmartBtnText');
       const btnIcon = $('aiSmartIcon');
-      btnText.textContent = '分析中…';
+      btnText.textContent = '分析中';
       btnIcon.className = 'fa-solid fa-spinner fa-spin';
       $('aiSmartBtn').disabled = true;
       try {
@@ -1638,7 +1670,7 @@
       } catch (err) {
         showToast(err.message);
       } finally {
-        btnText.textContent = '幫我推薦';
+        btnText.textContent = '取得推薦';
         btnIcon.className = 'fa-solid fa-bolt';
         $('aiSmartBtn').disabled = false;
       }
@@ -1647,29 +1679,27 @@
     function renderRecommendations(data) {
       $('recChips').innerHTML = data.chips.length
         ? data.chips.map((c) => `<span class="px-2.5 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold">${esc(c)}</span>`).join('')
-        : '<span class="text-xs text-slate-500">還看不出你的身分或想做的事</span>';
+        : '<span class="text-xs text-slate-500">未能解析身分或申請需求</span>';
       $('recSource').textContent = data.source === 'ai'
-        ? `由 ${data.provider} 理解你的描述，再依資料的申請條件排序`
-        : data.fallback ? 'AI 暫時連不上，改用關鍵字規則理解你的描述' : '用關鍵字規則理解你的描述，再依資料的申請條件排序';
+        ? `以 ${data.provider} 解析描述，並依申請條件排序`
+        : data.fallback ? 'AI 服務暫時無法連線，已改以關鍵字規則解析' : '以關鍵字規則解析描述，並依申請條件排序';
 
       if (data.needMore) {
-        $('recSummary').textContent = '再多說一點，推薦會更準';
+        $('recSummary').textContent = '資訊不足，請補充下列條件';
         $('recList').innerHTML = `<div class="p-4 rounded-xl bg-hope-50 border border-sky-100 text-sm text-slate-600 leading-relaxed">
-          可以試著寫：<strong class="text-navy-900">學校和科系</strong>（例如北醫醫學系）、<strong class="text-navy-900">年級</strong>、
-          <strong class="text-navy-900">想做的事</strong>（獎學金、比賽、研究、出國、創業）、<strong class="text-navy-900">有興趣的主題</strong>（AI、醫療、設計、寫作），
-          以及<strong class="text-navy-900">需不需要經濟上的協助</strong>。</div>`;
+          建議提供：<strong class="text-navy-900">學校和科系</strong>（例如臺北醫學大學醫學系）、<strong class="text-navy-900">年級</strong>、
+          <strong class="text-navy-900">申請需求</strong>（獎學金、競賽、研究、海外交流、創業）、<strong class="text-navy-900">關注主題</strong>（AI、醫療、設計、寫作），
+          以及<strong class="text-navy-900">是否需要經濟協助</strong>。</div>`;
       } else if (!data.items.length) {
-        $('recSummary').textContent = '目前資料裡沒有找到適合的項目';
-        $('recList').innerHTML = '<p class="text-sm text-slate-500">可以換個說法，或按「用篩選看更多」自己調整條件。</p>';
+        $('recSummary').textContent = '資料庫中查無符合條件之項目';
+        $('recList').innerHTML = '<p class="text-sm text-slate-500">請調整描述，或點選「以篩選條件檢視全部」自行設定條件。</p>';
       } else {
         $('recSummary').textContent = data.total > data.items.length
-          ? `找到 ${data.total} 筆可能適合的，先列出最適合的 ${data.items.length} 筆`
-          : `找到 ${data.items.length} 筆適合你的`;
+          ? `共 ${data.total} 筆符合，以下列出最相關的 ${data.items.length} 筆`
+          : `共 ${data.items.length} 筆符合`;
         $('recList').innerHTML = data.items.map(({ grant: g, reasons, cautions }, i) => `
           <article onclick="openDetailModal(${arg(g.id)})" class="cursor-pointer group flex gap-3.5 p-3 sm:p-3.5 rounded-xl border border-sky-100 hover:border-sky-400 hover:shadow-md transition">
-            <div class="w-20 h-20 sm:w-28 sm:h-24 rounded-lg bg-navy-900 bg-cover bg-center shrink-0 relative overflow-hidden" style="background-image:url('${esc(g.coverImage)}')">
-              <span class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-white text-navy-900 text-xs font-black flex items-center justify-center">${i + 1}</span>
-            </div>
+            ${thumbCover(g, 'w-20 h-20 sm:w-28 sm:h-24 rounded-lg', `<span class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-navy-900 text-white text-xs font-black flex items-center justify-center z-10">${i + 1}</span>`)}
             <div class="flex-1 min-w-0">
               <div class="flex items-start justify-between gap-2">
                 <h3 class="text-sm sm:text-base font-bold text-navy-900 group-hover:text-sky-600 transition leading-snug">${esc(g.name)}</h3>
@@ -1727,7 +1757,9 @@
       activeGrant = g;
 
       $('modalCover').className = `h-44 sm:h-52 p-6 relative flex flex-col justify-between text-white bg-gradient-to-br ${g.coverBg} bg-cover bg-center`;
-      $('modalCover').style.backgroundImage = g.coverImage ? `url("${g.coverImage}")` : '';
+      $('modalCover').style.backgroundImage = `url("${coverPhoto(g)}")`;
+      $('modalLogo').classList.toggle('hidden', !hasLogo(g));
+      if (hasLogo(g)) { $('modalLogo').src = g.logo; $('modalLogo').alt = `${g.organization} 標誌`; }
       $('modalCatBadge').textContent = g.fundingType;
       $('modalGroupBadge').textContent = g.groupLabel;
       const status = $('modalStatusBadge');
@@ -1847,16 +1879,16 @@
       const rows = [];
       const add = (icon, label, text) => rows.push({ icon, label, text });
 
-      if (!prof.applicant) add('❓', '申請者', `你還沒設定身分；本項開放：${g.applicants.join('、')}`);
-      else if (g.applicants.includes(prof.applicant)) add('✅', '申請者', `你是「${prof.applicant}」，本項開放：${g.applicants.join('、')}`);
-      else add('⚠️', '申請者', `本項只開放：${g.applicants.join('、')}（你是「${prof.applicant}」）`);
+      if (!prof.applicant) add('❓', '申請者', `尚未設定申請者身分；本項開放：${g.applicants.join('、')}`);
+      else if (g.applicants.includes(prof.applicant)) add('✅', '申請者', `申請者身分「${prof.applicant}」符合；本項開放：${g.applicants.join('、')}`);
+      else add('⚠️', '申請者', `本項僅開放：${g.applicants.join('、')}（目前設定為「${prof.applicant}」）`);
 
       const regionOpen = g.regions.includes('不限');
       const regionMatch = Boolean(prof.region && g.regions.includes(prof.region));
       if (regionOpen) add('✅', '地區', '不限地區');
-      else if (!prof.region) add('❓', '地區', `限：${g.regions.join('、')}；你還沒設定地區`);
+      else if (!prof.region) add('❓', '地區', `限：${g.regions.join('、')}；尚未設定地區`);
       else if (regionMatch) add('✅', '地區', `限：${g.regions.join('、')}，符合`);
-      else add('⚠️', '地區', `限：${g.regions.join('、')}（你是「${prof.region}」）`);
+      else add('⚠️', '地區', `限：${g.regions.join('、')}（目前設定為「${prof.region}」）`);
 
       for (const id of g.identities) {
         if (id === '不限') add('✅', '資格', '沒有特別身分限制');
@@ -1873,17 +1905,17 @@
       }
 
       if (g.years.some((y) => y !== '不限')) add('❓', '年級', `限 ${g.years.join('、')}`);
-      if (g.cash === 'equity') add('⚠️', '資金性質', '這是創業投資，要出讓公司股份，不是送的錢');
-      else if (g.cash === 'noncash') add('❓', '資金性質', `不是現金：${g.nature || g.amountLong}`);
-      if (g.isCategory) add('❓', '類型', '這筆是同類比賽的整理，請到連結裡挑選實際要參加的比賽，再看該比賽的資格');
+      if (g.cash === 'equity') add('⚠️', '資金性質', '本項為創業投資，須出讓公司股權，非無償補助');
+      else if (g.cash === 'noncash') add('❓', '資金性質', `非現金獎助：${g.nature || g.amountLong}`);
+      if (g.isCategory) add('❓', '類型', '本筆為同類競賽彙整，請於連結中選定實際參加之競賽，並確認其資格');
 
-      if (g.status === 'closed') add('⚠️', '時程', `已於 ${g.deadline} 截止，可參考準備下一梯次`);
-      else if (g.status === 'open') add('✅', '時程', `還有 ${g.daysLeft} 天（${g.deadline}）`);
-      else add('❓', '時程', '截止日未公布，請看官方網站');
+      if (g.status === 'closed') add('⚠️', '時程', `已於 ${g.deadline} 截止，可預先準備下一梯次`);
+      else if (g.status === 'open') add('✅', '時程', `距截止剩 ${g.daysLeft} 天（${g.deadline}）`);
+      else add('❓', '時程', '截止日尚未公布，請查閱官方網站');
 
       const warn = rows.filter((r) => r.icon === '⚠️').length;
       const unknown = rows.filter((r) => r.icon === '❓').length;
-      const verdict = warn ? '有條件可能不符合，請先確認標示 ⚠️ 的項目' : unknown ? '目前看起來可以申請，但有幾項需要你再確認' : '依網站資料初步符合，可以準備申請';
+      const verdict = warn ? '部分條件可能不符，請先確認標示 ⚠️ 之項目' : unknown ? '初步符合，惟部分項目須再確認' : '依本站資料初步符合申請條件';
 
       helperText = [
         `【資格初步檢查】${g.name}`,
@@ -1892,22 +1924,22 @@
         ...rows.map((r) => `${r.icon} ${r.label}：${r.text}`),
         '',
         usingProfile
-          ? '※ 依你在「個人資料」填的內容比對。詳細資格以官方簡章為準。'
-          : '※ 你還沒登入，所以先用上方篩選條件比對。登入並填寫個人資料後會更準確。',
+          ? '※ 依「個人資料」所填內容比對，實際資格以官方簡章為準。'
+          : '※ 尚未登入，暫以篩選條件比對；登入並填寫個人資料後可提高準確度。',
       ].join('\n');
       showHelperOutput();
     }
 
     // ---------- 申請小幫手：引導我準備（問題引導，不替你寫） ----------
     const GUIDE_QUESTIONS = {
-      contest: ['你想解決的是誰的什麼問題？能不能用一句話說清楚？', '現在大家怎麼處理這個問題？你的做法哪裡不一樣？', '評審能看到什麼具體成果？原型、數據、使用者回饋，還是一份完整企劃？', '團隊裡每個人負責什麼？還缺哪一種能力？'],
-      scholarship: ['這筆錢會怎麼改變你接下來一年的學習或生活？', '你有哪些具體的表現或經歷，能讓審查委員認識你？例如成績、服務、社團、打工', '你未來想往哪裡走？這筆獎學金和那個方向有什麼關係？', '需要的證明文件（成績單、清寒證明、推薦信）你已經有哪些？'],
-      need: ['家裡目前的經濟狀況，有哪些文件可以證明？例如低收入戶證明、清寒證明', '這筆錢主要會用在哪裡？學費、生活費，還是交通住宿？', '除了經濟需要，你在學業或服務上有什麼想讓對方知道的？'],
-      research: ['你想回答的研究問題是什麼？能不能縮小到一個學期做得完？', '指導老師是誰？他同意了嗎？實驗室有沒有現成的資料或設備？', '你已經讀過哪些相關文獻？你的題目和它們差在哪裡？', '預期會有什麼成果？例如海報、論文、專題報告'],
-      overseas: ['你想去哪裡、學什麼？為什麼一定要去那裡，不能在台灣學？', '對方學校或機構的邀請、錄取文件，你準備好了嗎？', '回來之後，你會怎麼把學到的東西分享或用在學校、社區？', '預算怎麼抓？機票、住宿、保險各要多少？'],
-      startup: ['你的使用者是誰？你實際訪談過幾個人？', '你怎麼賺錢或維持下去？成本和收入大概多少？', '跟現有的產品或服務比，你的優勢在哪裡？', '接下來半年，你要達成哪三個可以檢驗的目標？'],
-      skill: ['這個比賽考哪些能力？先找往年的題目或解題紀錄來看', '你目前最弱的是哪一塊？距離比賽還有多久可以補強？', '有沒有可以一起練習的同學、社團或線上平台？', '要組隊的話，每個人主攻哪一類題目？'],
-      project: ['這個計畫要做什麼、在哪裡做、做給誰？', '每一筆經費會花在哪裡？能不能列出預算表？', '做完之後，要用什麼數字或成果證明有效果？', '計畫結束後還能不能繼續下去？'],
+      contest: ['欲解決之問題與目標對象為何？能否以一句話說明？', '現行解決方式為何？本方案之差異與優勢為何？', '評審可檢視之具體成果為何（原型、數據、使用者回饋或完整企劃）？', '團隊成員分工為何？是否有尚待補足之能力？'],
+      skill: ['競賽考核之能力範圍為何？宜先蒐集往年題目或解題紀錄', '目前最需加強之項目為何？距競賽尚有多少準備時間？', '是否有可共同練習之同學、社團或線上平台？', '如需組隊，各成員主要負責之題型為何？'],
+      scholarship: ['本獎學金對未來一年之學習或生活有何具體影響？', '有哪些具體表現或經歷可供審查參考（學業、服務、社團、工讀）？', '未來發展方向為何？與本獎學金之宗旨有何關聯？', '所需證明文件（成績單、推薦信等）是否已備妥？'],
+      need: ['家庭經濟狀況可由哪些文件證明（如低收入戶證明、清寒證明）？', '獎助金主要用途為何（學費、生活費或交通住宿）？', '除經濟需求外，有哪些學業或服務表現可供審查參考？'],
+      research: ['研究問題為何？範圍能否於一學期內完成？', '指導教授是否已同意？實驗室是否具備所需資料或設備？', '已閱讀哪些相關文獻？本題目與既有研究之差異為何？', '預期成果之形式為何（海報、論文或專題報告）？'],
+      overseas: ['研修或見習之地點與學習目標為何？為何須於該地進行？', '對方學校或機構之邀請、錄取文件是否已取得？', '返國後如何分享或應用所學？', '經費如何估算（機票、住宿、保險等各項費用）？'],
+      startup: ['目標使用者為何？已實際訪談多少人？', '營運模式為何？成本與收入之估算為何？', '相較現有產品或服務之優勢為何？', '未來半年內可驗證之三項目標為何？'],
+      project: ['計畫內容、執行地點與服務對象為何？', '各項經費用途為何？能否編列預算表？', '以何種指標或成果驗證計畫成效？', '計畫結束後能否持續推動？'],
     };
 
     function guideKind(g) {
@@ -1931,24 +1963,24 @@
       const expenses = g.expenses.filter((x) => x !== '不限');
 
       const questions = [...GUIDE_QUESTIONS[kind]];
-      if (focus) questions.unshift(`你想以「${focus}」切入：它跟這個${g.fundingType}的主題或目的有什麼關係？能不能說出一個具體的例子？`);
+      if (focus) questions.unshift(`擬以「${focus}」切入：其與本${g.fundingType}之主題或宗旨有何關聯？能否舉出具體實例？`);
 
       const focusPoints = [];
       if (g.highlight) focusPoints.push(g.highlight);
       if (tip) focusPoints.push(tip);
       if (expenses.length) focusPoints.push(['need', 'scholarship'].includes(kind)
-        ? `這筆錢通常用在：${expenses.join('、')}`
-        : `經費可以用在：${expenses.join('、')}。預算要對得上這些項目`);
-      if (g.cash === 'noncash') focusPoints.push(`這項${g.amountLong}，申請前想清楚它對你的實際幫助`);
+        ? `獎助金用途：${expenses.join('、')}`
+        : `經費可用於：${expenses.join('、')}，預算編列應與之相符`);
+      if (g.cash === 'noncash') focusPoints.push(`本項為${g.amountLong}，申請前宜評估其實際效益`);
 
       const steps = [];
-      steps.push(g.url ? '打開官方網站，下載當年度簡章，確認資格、格式和字數' : '找到主辦單位的當年度公告，確認資格、格式和字數');
-      if (g.status === 'open') steps.push(`截止日是 ${g.deadline}，還有 ${g.daysLeft} 天。往前推一週當作自己的截止日`);
-      else if (g.status === 'closed') steps.push(`今年已截止（${g.deadline}），可以先準備，等下一梯次公告`);
-      else steps.push(g.deadlineNote ? `時程：${g.deadlineNote}` : '截止日還沒公布，記得定期回來看');
-      if (/推薦|指導教授|指導老師/.test(g.description)) steps.push('需要老師推薦或指導，至少提前兩週聯絡');
-      if (g.identities.includes('清寒/經濟弱勢')) steps.push('先申請清寒或低收入證明，這類文件通常要跑公所或學校，會花時間');
-      steps.push('把這項加進「我的申請追蹤」，用筆記記下進度');
+      steps.push(g.url ? '至官方網站下載當年度簡章，確認資格、格式及字數規定' : '查閱主辦單位當年度公告，確認資格、格式及字數規定');
+      if (g.status === 'open') steps.push(`截止日為 ${g.deadline}（剩 ${g.daysLeft} 天），建議提前一週完成送件準備`);
+      else if (g.status === 'closed') steps.push(`本年度已於 ${g.deadline} 截止，可預先準備並留意下一梯次公告`);
+      else steps.push(g.deadlineNote ? `時程：${g.deadlineNote}` : '截止日尚未公布，請定期查詢官方公告');
+      if (/推薦|指導教授|指導老師/.test(g.description)) steps.push('須師長推薦或指導者，宜至少提前兩週聯繫');
+      if (g.identities.includes('清寒/經濟弱勢')) steps.push('預先申請清寒或低收入證明，相關文件須向公所或學校申辦，需預留時間');
+      steps.push('將本項加入「我的申請追蹤」，記錄準備進度');
 
       const section = (title, icon, items, numbered) => `
         <div>
@@ -1959,23 +1991,23 @@
         </div>`;
 
       $('helperRich').innerHTML = [
-        `<p class="text-xs text-slate-500">不幫你寫好內容，而是先問你幾個問題。把答案想清楚，申請書自然寫得出來。</p>`,
-        section('先想清楚這幾件事', 'fa-circle-question', questions, true),
-        focusPoints.length ? section('這一項的重點', 'fa-bullseye', focusPoints) : '',
-        section('接下來可以做的事', 'fa-list-check', steps, true),
-        expCache.length ? `<p class="text-xs text-sky-700"><i class="fa-solid fa-people-arrows mr-1"></i>下面有 ${expCache.length} 則過來人經驗，可以先看看別人卡在哪裡。</p>` : '',
+        `<p class="text-xs text-slate-500">以下為撰寫申請文件前宜釐清之事項，不代為撰寫內容。</p>`,
+        section('撰寫前宜釐清之問題', 'fa-circle-question', questions, true),
+        focusPoints.length ? section('本項重點', 'fa-bullseye', focusPoints) : '',
+        section('建議步驟', 'fa-list-check', steps, true),
+        expCache.length ? `<p class="text-xs text-sky-700"><i class="fa-solid fa-people-arrows mr-1"></i>下方有 ${expCache.length} 則申請經驗可供參考。</p>` : '',
       ].join('');
 
       helperText = [
         `【${g.name}｜準備方向】`, '',
-        '先想清楚這幾件事：', ...questions.map((q, i) => `${i + 1}. ${q}`), '',
-        ...(focusPoints.length ? ['這一項的重點：', ...focusPoints.map((t) => `• ${t}`), ''] : []),
-        '接下來可以做的事：', ...steps.map((t, i) => `${i + 1}. ${t}`),
+        '撰寫前宜釐清之問題：', ...questions.map((q, i) => `${i + 1}. ${q}`), '',
+        ...(focusPoints.length ? ['本項重點：', ...focusPoints.map((t) => `• ${t}`), ''] : []),
+        '建議步驟：', ...steps.map((t, i) => `${i + 1}. ${t}`),
       ].join('\n');
       showHelperOutput(true);
     }
 
-    // ---------- 過來人經驗 ----------
+    // ---------- 申請經驗分享 ----------
     let expCache = [];
     async function loadExperiences(id) {
       $('expList').innerHTML = '<p class="text-xs text-slate-400">載入中…</p>';
@@ -1986,7 +2018,7 @@
         expCache = data.items;
         renderExperiences(data);
       } catch {
-        $('expList').innerHTML = '<p class="text-xs text-slate-400">經驗暫時載入不了</p>';
+        $('expList').innerHTML = '<p class="text-xs text-slate-400">申請經驗暫時無法載入</p>';
       }
     }
 
@@ -2005,12 +2037,12 @@
             ${e.timeline ? `<p class="mt-2 text-slate-600"><i class="fa-regular fa-clock text-sky-500 mr-1"></i>${esc(e.timeline)}</p>` : ''}
             <p class="mt-1.5 text-slate-700 leading-relaxed whitespace-pre-line">${esc(e.tip)}</p>
           </div>`).join('')
-        : '<p class="text-xs text-slate-500 leading-relaxed">還沒有人分享這一項的經驗。如果你申請過，不管有沒有上，都歡迎分享給下一個人。</p>';
+        : '<p class="text-xs text-slate-500 leading-relaxed">目前尚無申請經驗。曾申請本項者（不論結果），歡迎提供經驗供後續申請者參考。</p>';
       if (mine && mine.status !== 'approved') {
-        $('expMine').textContent = mine.status === 'pending' ? '你分享的經驗正在審核中，通過後會顯示在這裡。' : '你分享的經驗沒有通過審核，可以修改後重新送出。';
+        $('expMine').textContent = mine.status === 'pending' ? '您提供的經驗審核中，通過後將公開於此。' : '您提供的經驗未通過審核，可修改後重新送出。';
         $('expMine').classList.remove('hidden');
       }
-      $('expShareBtn').innerHTML = mine ? '<i class="fa-solid fa-pen mr-1"></i>修改我的經驗' : '<i class="fa-solid fa-pen mr-1"></i>分享我的申請經驗';
+      $('expShareBtn').innerHTML = mine ? '<i class="fa-solid fa-pen mr-1"></i>修改申請經驗' : '<i class="fa-solid fa-pen mr-1"></i>提供申請經驗';
       expMineCache = mine;
     }
 
@@ -2018,7 +2050,7 @@
     function toggleExpForm(force) {
       const form = $('expForm');
       const show = typeof force === 'boolean' ? force : form.classList.contains('hidden');
-      if (show && !currentUser) return openAuthModal('login', '登入後就能分享申請經驗。');
+      if (show && !currentUser) return openAuthModal('login', '登入後即可提供申請經驗。');
       form.classList.toggle('hidden', !show);
       if (show) {
         const m = expMineCache || {};
@@ -2048,7 +2080,7 @@
           },
         });
         toggleExpForm(false);
-        showToast('已送出，審核通過後就會公開，謝謝你的分享！');
+        showToast('已送出，審核通過後公開。感謝提供經驗。');
         loadExperiences(activeGrant.id);
       } catch (err) {
         if (err.status === 401) handleAuthError(err);
