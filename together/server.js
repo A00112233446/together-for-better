@@ -10,6 +10,7 @@ const { promisify } = require('util');
 const { spawn } = require('child_process');
 
 const scrypt = promisify(crypto.scrypt);
+const { recommend } = require('./recommend');
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -39,7 +40,22 @@ const GROUPS = {
 };
 // 資金性質：這幾種類型不是「無償現金」
 const CASH_BY_TYPE = { 非現金資源: 'noncash', 榮譽獎項: 'noncash', 股權投資: 'equity' };
-const CASH_LABELS = { grant: '無償獎助（現金）', noncash: '非現金／榮譽', equity: '股權投資（非無償）' };
+const CASH_LABELS = { grant: '有現金（獎金或補助，不用還）', noncash: '沒有現金（榮譽、獎品或資源）', equity: '創業投資（要出讓股份）' };
+
+// 卡片封面照片（Unsplash，可免費使用）。資料裡有 image 欄位時改用官方宣傳圖
+const PHOTO = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=720&q=60`;
+const COVER_BY_GROUP = {
+  MED: PHOTO('1606618871497-d848be8dc159'), // 聽診器
+  ESG: PHOTO('1774542916400-77f2dd1744d7'), // 太陽能板
+  GL: PHOTO('1768069932751-a070c2ef5670'), // 機翼與雲
+  BH: PHOTO('1705925716592-259267037a03'), // 獎盃
+};
+const COVER_BY_TYPE = {
+  獎學金: PHOTO('1577036056967-aec1101ab9de'), // 圖書館裡的畢業生
+  競賽獎金: PHOTO('1599592487441-df20e856f463'), // 簡報
+  榮譽獎項: PHOTO('1705925716592-259267037a03'),
+};
+const COVER_DEFAULT = PHOTO('1758876203195-69a51e4145f0'); // 便利貼討論企劃
 
 const OTHER_GROUP = { label: '其他', icon: 'fa-circle-info', cover: 'from-sky-700 via-blue-800 to-navy-900' };
 
@@ -126,6 +142,7 @@ function normalizeGrant(g, index) {
     stages: asList(g.stages),
     expenses: asList(g.expenses),
     years: asList(g.years),
+    departments: asList(g.departments),
     amountMax: amount === null || !Number.isFinite(amount) ? null : amount, // null = 金額依個別規定
     payoutTiming: String(g.payoutTiming || '未確認'),
     deadline: validDate(g.deadline),
@@ -147,6 +164,9 @@ function normalizeGrant(g, index) {
     groupLabel: groupInfo.label,
     icon: groupInfo.icon,
     coverBg: groupInfo.cover,
+    coverImage: safeUrl(g.image) || COVER_BY_GROUP[group] || COVER_BY_TYPE[String(g.fundingType || '')] || COVER_DEFAULT,
+    hasOfficialImage: Boolean(safeUrl(g.image)),
+    highlight: String(g.highlight || '').trim().slice(0, 60),
   };
 }
 
@@ -200,7 +220,7 @@ function amountInfo(g) {
   }
   if (g.fundingType === '榮譽獎項') {
     return g.amountMax
-      ? { amountTitle: '相關獎勵', amountShort: `榮譽獎・獎勵最高 ${amt}`, amountLong: `以榮譽為主，相關獎勵最高 ${amt}` }
+      ? { amountTitle: '獎金', amountShort: '無獎金・得獎可另申請政府獎勵', amountLong: '無獎金（榮譽獎項）', extraNote: `主辦單位不發獎金。得獎後可另外向台灣政府申請獎勵，最高 ${amt}，需自行申請、另有審查。` }
       : { amountTitle: '獎金', amountShort: '無獎金（榮譽表揚）', amountLong: '無獎金，以榮譽表揚為主' };
   }
   if (g.cash === 'noncash') {
@@ -210,7 +230,7 @@ function amountInfo(g) {
       : { amountTitle: what, amountShort: `非現金${what}`, amountLong: `非現金${what}，內容依計畫安排` };
   }
   if (g.cash === 'equity') {
-    return { amountTitle: '投資金額（需出讓股權）', amountShort: known ? `股權投資・${amt}` : '股權投資', amountLong: known ? `${amt}（股權投資，不是無償補助）` : '股權投資，不是無償補助' };
+    return { amountTitle: '投資金額（要出讓股份）', amountShort: known ? `創業投資・${amt}` : '創業投資', amountLong: known ? `${amt}（要出讓股份，不是送的錢）` : '要出讓股份，不是送的錢' };
   }
   if (!known) return { amountTitle: '最高金額', amountShort: unknownText, amountLong: `${unknownText}，請看說明` };
   if (!g.amountMax) return { amountTitle: '最高金額', amountShort: '金額未公布', amountLong: '金額未公布' };
@@ -228,6 +248,7 @@ function toPublicGrant(g, user) {
   return {
     ...rest,
     ...amountInfo(g),
+    payoutTitle: g.cash === 'grant' ? '撥款時間' : g.fundingType === '榮譽獎項' ? '政府獎勵何時申請' : g.cash === 'equity' ? '投資時程' : '提供時間',
     cashLabel: CASH_LABELS[g.cash],
     daysLeft: left,
     status: left === null ? 'unknown' : left >= 0 ? 'open' : 'closed',
@@ -292,7 +313,7 @@ function matchTerm(haystack, term) {
 
 function grantHaystack(g) {
   return normalizeText([
-    g.name, g.organization, g.description, g.category, g.fundingType, g.payoutTiming, // 不放分類名稱，因為「台灣補助與競賽」會讓搜尋比賽時連補助都跑出來
+    g.name, g.organization, g.highlight, g.description, g.category, g.fundingType, g.payoutTiming, // 不放分類名稱，因為「台灣補助與競賽」會讓搜尋比賽時連補助都跑出來
     ...g.fields, ...g.applicants, ...g.identities, ...g.regions, ...g.stages, ...g.expenses,
     g.fundingTypeDetail, ...g.applicantsDetail, ...g.identitiesDetail, ...g.regionsDetail, ...g.expensesDetail, ...g.schools, g.deadlineNote,
   ].join(' '));
@@ -300,6 +321,17 @@ function grantHaystack(g) {
 
 // 「不限」代表沒有限制，所以選任何條件都算符合
 const includesOrAny = (list, value) => list.includes(value) || list.includes('不限');
+
+// 依目前其他篩選條件，計算每個選項還剩幾筆（讓「資金性質」「資金類型」「資料分類」互相配合）
+function grantFacets(q, user) {
+  const facet = (key, field) => {
+    const list = searchGrants({ ...q, [key]: '' }, user);
+    const counts = {};
+    list.forEach((g) => { counts[g[field]] = (counts[g[field]] || 0) + 1; });
+    return { total: list.length, counts };
+  };
+  return { cash: facet('cash', 'cash'), fundingType: facet('fundingType', 'fundingType'), group: facet('group', 'group') };
+}
 
 function searchGrants(q, user) {
   const { list } = getGrants();
@@ -589,6 +621,7 @@ function publicUser(u) {
 
 // 登入失敗太多次就暫時擋住（每個 IP 15 分鐘內最多 10 次）
 const loginFailures = new Map();
+const recommendHits = new Map();
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_MAX_FAILURES = 10;
 
@@ -704,12 +737,36 @@ async function handleApi(req, res, url) {
       page,
       pageSize,
       totalPages,
+      facets: grantFacets(q, user),
     });
   }
 
   const grantMatch = pathname.match(/^\/api\/grants\/([A-Za-z0-9_-]+)$/);
   if (method === 'GET' && grantMatch) {
     return sendJson(res, 200, toPublicGrant(requireGrant(grantMatch[1]), user));
+  }
+
+  // AI 推薦：依使用者的敘述，推薦適合的項目並說明理由
+  if (method === 'POST' && pathname === '/api/recommend') {
+    const ip = (IS_PRODUCTION || SHARE) && (String(req.headers['cf-connecting-ip'] || '') || String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()) || req.socket.remoteAddress || '';
+    const now = Date.now();
+    const rec = recommendHits.get(ip);
+    if (!rec || now - rec.first > 10 * 60 * 1000) recommendHits.set(ip, { first: now, count: 1 });
+    else if (++rec.count > 30) throw new HttpError(429, '推薦次數太多了，請 10 分鐘後再試');
+    const body = await readBody(req);
+    const text = str(body.text, 600);
+    if (text.length < 4) throw new HttpError(400, '請多寫一點你的情況，例如身分、科系、想做的事');
+    const result = await recommend(text, { list: getGrants().list, daysLeft });
+    return sendJson(res, 200, {
+      chips: result.chips,
+      profile: result.profile,
+      source: result.source,
+      provider: result.provider || null,
+      fallback: Boolean(result.fallback),
+      needMore: Boolean(result.needMore),
+      total: result.total,
+      items: result.items.map(({ g, reasons, cautions }) => ({ grant: toPublicGrant(g, user), reasons, cautions })),
+    });
   }
 
   if (method === 'POST' && pathname === '/api/smart-search') {

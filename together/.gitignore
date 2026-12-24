@@ -1,0 +1,9 @@
+# 使用者資料（帳號、登入、訂閱），不要上傳到 GitHub
+data/users.json
+data/sessions.json
+data/subscribers.json
+data/host-inquiries.json
+data/*.tmp
+node_modules/
+.DS_Store
+cloudflared.exe

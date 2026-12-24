@@ -9,3 +9,6 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      # AI 推薦用的金鑰（選填）：在 Render 的 Environment 頁面填，不要寫在這個檔案裡
+      - key: GEMINI_API_KEY
+        sync: false
