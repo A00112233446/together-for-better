@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>審核申請經驗｜益起出發</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <header class="bg-[#0F2942] text-white">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between gap-3">
+      <a href="/app" class="font-black">益起出發｜審核申請經驗</a>
+      <a href="/app" class="text-sm text-sky-200 hover:text-white">回到網站</a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6 space-y-5">
+    <div id="notice" class="hidden p-4 rounded-xl bg-white border border-slate-200 text-sm"></div>
+
+    <section id="panel" class="hidden space-y-4">
+      <div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-sm text-amber-900 leading-relaxed">
+        <strong>要永久保存，記得匯出：</strong>Render 免費方案每次重新部署，使用者送出的經驗都會被清空。
+        審核完之後按「匯出已公開的經驗」，把下載的 <code>experiences.json</code> 上傳到 GitHub 的
+        <code>together/data</code> 資料夾，公開的經驗就會一直保留。
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-1.5 text-sm" role="tablist">
+          <button data-tab="pending" class="tab px-3 py-1.5 rounded-lg font-bold">待審核</button>
+          <button data-tab="approved" class="tab px-3 py-1.5 rounded-lg font-bold">已公開</button>
+          <button data-tab="rejected" class="tab px-3 py-1.5 rounded-lg font-bold">未通過</button>
+        </div>
+        <a href="/api/admin/experiences/export" class="px-3.5 py-2 rounded-lg bg-[#0F2942] hover:bg-sky-700 text-white text-sm font-bold">
+          <i class="fa-solid fa-download mr-1"></i>匯出已公開的經驗
+        </a>
+      </div>
+
+      <div id="list" class="space-y-3"></div>
+    </section>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    let items = [];
+    let tab = 'pending';
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        method: opts.method || 'GET',
+        headers: opts.body ? { 'Content-Type': 'application/json' } : {},
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        credentials: 'same-origin',
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) { const err = new Error(data.error || '發生錯誤'); err.status = res.status; throw err; }
+      return data;
+    }
+
+    function notice(html) {
+      $('notice').innerHTML = html;
+      $('notice').classList.remove('hidden');
+    }
+
+    function render() {
+      document.querySelectorAll('.tab').forEach((b) => {
+        const count = items.filter((e) => e.status === b.dataset.tab).length;
+        b.textContent = `${{ pending: '待審核', approved: '已公開', rejected: '未通過' }[b.dataset.tab]}（${count}）`;
+        b.className = `tab px-3 py-1.5 rounded-lg font-bold ${b.dataset.tab === tab ? 'bg-sky-600 text-white' : 'bg-white border border-slate-200 text-slate-600'}`;
+      });
+      const shown = items.filter((e) => e.status === tab);
+      $('list').innerHTML = shown.length ? shown.map((e) => `
+        <article class="p-4 rounded-xl bg-white border border-slate-200 text-sm">
+          <div class="flex flex-wrap items-center gap-2">
+            <a href="/app?open=${encodeURIComponent(e.grantId)}" target="_blank" class="font-bold text-[#0F2942] hover:text-sky-700">${esc(e.grantName)}</a>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-xs font-bold">${esc(e.result)}</span>
+            ${e.year ? `<span class="text-xs text-slate-500">${esc(e.year)}</span>` : ''}
+            ${e.difficulty ? `<span class="text-xs text-slate-500">難度 ${e.difficulty}/5</span>` : ''}
+          </div>
+          <p class="mt-1 text-xs text-slate-400">${esc(e.realName)}${e.showName ? '（公開暱稱）' : '（顯示為匿名）'}・${esc(new Date(e.createdAt).toLocaleString('zh-TW'))}</p>
+          ${e.timeline ? `<p class="mt-2 text-slate-600">時程：${esc(e.timeline)}</p>` : ''}
+          <p class="mt-2 whitespace-pre-line leading-relaxed">${esc(e.tip)}</p>
+          <div class="mt-3 flex gap-2 justify-end">
+            ${e.status !== 'rejected' ? `<button onclick="review('${esc(e.id)}','reject')" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 font-bold text-xs">不通過</button>` : ''}
+            ${e.status !== 'approved' ? `<button onclick="review('${esc(e.id)}','approve')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">通過並公開</button>` : ''}
+          </div>
+        </article>`).join('') : '<p class="text-sm text-slate-500">這裡目前沒有資料。</p>';
+    }
+
+    async function review(id, action) {
+      try {
+        await api(`/api/admin/experiences/${id}`, { method: 'POST', body: { action } });
+        const e = items.find((x) => x.id === id);
+        if (e) e.status = action === 'approve' ? 'approved' : 'rejected';
+        render();
+      } catch (err) { alert(err.message); }
+    }
+
+    document.querySelectorAll('.tab').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; render(); }));
+
+    (async () => {
+      try {
+        const data = await api('/api/admin/experiences');
+        items = data.items;
+        $('panel').classList.remove('hidden');
+        render();
+      } catch (err) {
+        if (err.status === 401) notice('請先 <a class="text-sky-700 font-bold underline" href="/app?login=1">登入</a> 管理員帳號。');
+        else if (err.status === 403) notice('這個帳號不是管理員。請在 Render 的環境變數 <code>ADMIN_EMAILS</code> 填入管理員的 Email，重新部署後再登入。');
+        else notice(esc(err.message));
+      }
+    })();
+  </script>
+</body>
+</html>
