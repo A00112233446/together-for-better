@@ -10,14 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --navy: #0F2942;
-      --navy-2: #173A5E;
-      --sky: #0EA5E9;
-      --sky-dark: #0284C7;
-      --ice: #F3F7FA;
-      --line: #DCE5EC;
-      --text: #1F3347;
-      --muted: #5B6E80;
+      --navy: #161B22;
+      --navy-2: #232A33;
+      --sky: #17715A;
+      --sky-dark: #125B49;
+      --ice: #F6F6F3;
+      --line: #E4E4DF;
+      --text: #232A33;
+      --muted: #5F6670;
       --sun: #FBBF24;
       --font: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       --wrap: 1180px;
@@ -175,12 +175,58 @@
       html { scroll-behavior: auto; }
       * { animation: none !important; transition: none !important; }
     }
+    /* ================= 2026-12 簡化版：淺色、少裝飾 ================= */
+    body { background: #FAFAF8; }
+    .hero { min-height: 0; color: var(--navy); background: #FAFAF8 !important; border-bottom: 1px solid var(--line); }
+    .hero::before { display: none; }
+    .brand-mark { background: var(--navy); }
+    .brand-en { opacity: 1; color: var(--muted); }
+    .nav-links a { opacity: 1; color: var(--text); }
+    .nav-links a:hover { color: var(--sky-dark); }
+    .nav-links .btn, .nav-links .btn:hover { color: #fff; }
+    .btn-sky { background: var(--navy); }
+    .btn-sky:hover { background: var(--sky-dark); }
+    .hero-body { padding-top: 48px; padding-bottom: 72px; }
+    .hero h1 { color: var(--navy); font-size: clamp(32px, 4.6vw, 54px); letter-spacing: 0; }
+    .hero p { color: var(--muted); }
+    .search { border: 1px solid #CFCFC8; box-shadow: none; border-radius: 16px; }
+    .search:focus-within { border-color: var(--navy); box-shadow: none; }
+    .search .btn { border-radius: 12px; }
+    .quick span { color: var(--muted); }
+    .quick a { color: var(--text); border-color: #D6D6CF; background: #fff; }
+    .quick a:hover { background: var(--ice); border-color: var(--navy); }
+    .stats { margin-top: 40px; }
+    .stats-card { box-shadow: none; border: 1px solid var(--line); border-radius: 16px; }
+    .stat-icon { background: #EEF6F3; color: var(--sky-dark); }
+    .section { padding-top: 80px; }
+    h2 { letter-spacing: 0; }
+    .cat { border-radius: 16px; }
+    .cat:hover { box-shadow: none; transform: none; border-color: var(--navy); }
+    .cat-img { aspect-ratio: auto; background: none !important; padding: 20px 20px 0; }
+    .cat-count { position: static; display: inline-block; background: var(--ice); color: var(--text); border: 1px solid var(--line); }
+    .cat-count:empty { display: none; }
+    .cat-body { padding-top: 12px; }
+    .soon-band { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 80px; padding: 64px 0; }
+    .soon a:hover { border-color: var(--navy); }
+    .tag { background: #EEF6F3; color: var(--sky-dark); }
+    .steps li::before { background: var(--navy); }
+    .partner { background: #fff; color: var(--navy); border: 1px solid var(--line); margin-top: 80px; padding: 36px 40px; }
+    .partner h2 { color: var(--navy); }
+    .partner p { color: var(--muted); }
+    .partner .btn-white { background: var(--navy); color: #fff; }
+    .partner .btn-white:hover { background: var(--sky-dark); }
+    footer { margin-top: 80px; background: var(--ice); }
+    @media (max-width: 640px) {
+      .hero-body { padding-top: 16px; padding-bottom: 48px; }
+      .stats { margin-top: 28px; }
+      .cat-img { padding: 14px 14px 0; }
+      .partner { padding: 28px 22px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- 照片來自 Unsplash（Unsplash License，可免費使用）；載入失敗時會顯示深藍底色 -->
-  <header class="hero" style="background-image:url('https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=2000&q=70')">
+  <header class="hero">
     <div class="wrap nav">
       <a class="brand" href="/" aria-label="益起出發 首頁">
         <span class="brand-mark">
@@ -214,6 +260,7 @@
           <a href="/app?applicant=學生團隊&fundingType=競賽獎金">學生團隊比賽</a>
           <a href="/app?keyword=海外">海外交流</a>
           <a href="/app?keyword=創業">創業補助</a>
+          <a href="/app?group=MED">醫學生專區</a>
         </div>
       </div>
     </div>
@@ -247,19 +294,19 @@
       </div>
       <div class="cats">
         <a class="cat" href="/app?fundingType=獎學金">
-          <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1577036056967-aec1101ab9de?auto=format&fit=crop&w=800&q=70')"><span class="cat-count" data-type="獎學金"></span></div>
+          <div class="cat-img"><span class="cat-count" data-type="獎學金"></span></div>
           <div class="cat-body"><h3>獎助學金</h3><p>基金會、企業與學校提供，含清寒與弱勢學生專屬名額。</p></div>
         </a>
         <a class="cat" href="/app?fundingType=政府補助">
-          <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1758876203195-69a51e4145f0?auto=format&fit=crop&w=800&q=70')"><span class="cat-count" data-type="政府補助"></span></div>
+          <div class="cat-img"><span class="cat-count" data-type="政府補助"></span></div>
           <div class="cat-body"><h3>政府補助</h3><p>中央與縣市的青年、創業、活動與研發補助計畫。</p></div>
         </a>
         <a class="cat" href="/app?fundingType=競賽獎金">
-          <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1599592487441-df20e856f463?auto=format&fit=crop&w=800&q=70')"><span class="cat-count" data-type="競賽獎金"></span></div>
+          <div class="cat-img"><span class="cat-count" data-type="競賽獎金"></span></div>
           <div class="cat-body"><h3>比賽與競賽</h3><p>創業、設計、研究與社會創新競賽，個人或團隊都能參加。</p></div>
         </a>
         <a class="cat" href="/app?keyword=海外">
-          <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1768069932751-a070c2ef5670?auto=format&fit=crop&w=800&q=70')"><span class="cat-count" id="overseasCount"></span></div>
+          <div class="cat-img"><span class="cat-count" id="overseasCount"></span></div>
           <div class="cat-body"><h3>海外交流</h3><p>出國研修、志工服務、國際交流與海外圓夢計畫。</p></div>
         </a>
       </div>
@@ -299,9 +346,9 @@
       <div class="partner">
         <div>
           <h2 id="partnerTitle">你是主辦單位嗎？</h2>
-          <p>學校、基金會或企業想讓更多學生看到你的獎助或比賽，可以免費刊登，也能洽詢宣傳合作。</p>
+          <p>學校、基金會或企業的獎助和比賽，可以免費刊登在這裡，讓更多學生看到。</p>
         </div>
-        <a class="btn btn-white" href="/app#b2b-section">了解合作方式</a>
+        <a class="btn btn-white" href="/app#b2b-section">聯絡我們刊登</a>
       </div>
     </section>
   </main>
