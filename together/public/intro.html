@@ -222,12 +222,120 @@
       .cat-img { padding: 14px 14px 0; }
       .partner { padding: 28px 22px; }
     }
+    /* ================= iOS 風格（2026-12-25） ================= */
+    @view-transition { navigation: auto; }
+    :root {
+      --navy: #1C1C1E; --navy-2: #2C2C2E; --sky: #007AFF; --sky-dark: #0062CC;
+      --ice: #F2F2F7; --line: rgba(60,60,67,.18); --text: #1C1C1E; --muted: #6E6E73;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      --ease: cubic-bezier(.32,.72,0,1);
+    }
+    html { background: #F2F2F7; }
+    body { background: #F2F2F7; font-family: var(--font); letter-spacing: 0; animation: page-in .45s var(--ease) backwards; }
+    @keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+    h2 { font-weight: 700; letter-spacing: -.02em; }
+    .hero { background: transparent !important; border-bottom: 0; }
+    .nav { position: sticky; top: 0; z-index: 30; max-width: none; padding: 14px max(24px, calc((100% - var(--wrap)) / 2 + 24px)); background: rgba(242,242,247,.78); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid transparent; transition: border-color .2s; }
+    .nav.is-scrolled { border-bottom-color: var(--line); }
+    .brand-mark { background: linear-gradient(135deg, #5AC8FA, #007AFF); border-radius: 22%; }
+    .brand-name { font-weight: 700; }
+    .nav-links a { color: var(--text); font-weight: 500; }
+    .nav-links a:hover { color: var(--sky); }
+    .btn { font-weight: 600; transition: transform .18s var(--ease), background-color .2s; }
+    .btn:active { transform: scale(.96); }
+    .btn-sky { background: var(--sky); }
+    .btn-sky:hover { background: var(--sky-dark); }
+    .hero-body { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 40px; padding-bottom: 56px; }
+    .hero h1 { font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+    .hero p { color: var(--muted); }
+    .search { background: #fff; border: 0; border-radius: 18px; padding: 8px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06); }
+    .search:focus-within { box-shadow: 0 0 0 3px rgba(0,122,255,.25), 0 8px 24px rgba(0,0,0,.06); }
+    .search .btn { border-radius: 12px; }
+    .quick a { background: #fff; border: 0; color: var(--sky); font-weight: 500; box-shadow: 0 1px 2px rgba(0,0,0,.05); transition: transform .18s var(--ease); }
+    .quick a:hover { background: #fff; }
+    .quick a:active { transform: scale(.95); }
+
+    /* 主視覺右側：疊起來的卡片，內容是真的即將截止項目 */
+    .hero-stack { position: relative; height: 360px; }
+    .stack-card { position: absolute; left: 0; right: 0; background: #fff; border-radius: 22px; padding: 18px 20px; display: flex; gap: 14px; align-items: center; text-decoration: none; color: var(--text); box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 18px 40px rgba(0,0,0,.10); animation: stack-in .7s var(--ease) backwards; transition: transform .35s var(--ease); }
+    .stack-card:nth-child(1) { top: 0; left: 24px; right: -8px; animation-delay: .15s; }
+    .stack-card:nth-child(2) { top: 116px; left: -8px; right: 32px; animation-delay: .27s; }
+    .stack-card:nth-child(3) { top: 232px; left: 40px; right: 0; animation-delay: .39s; }
+    .stack-card:hover { transform: translateY(-4px) scale(1.01); }
+    .stack-card b { display: block; font-size: 16px; line-height: 1.35; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .stack-card small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stack-pill { flex: none; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,59,48,.1); color: #D70015; }
+    .stack-pill.calm { background: rgba(52,199,89,.12); color: #1E7F37; }
+    @keyframes stack-in { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+    .tile { flex: none; width: 48px; height: 48px; border-radius: 22%; display: grid; place-items: center; color: #fff; }
+    .tile svg { width: 26px; height: 26px; }
+    .t-blue { background: linear-gradient(135deg, #5AC8FA, #007AFF); }
+    .t-indigo { background: linear-gradient(135deg, #7D7AFF, #5856D6); }
+    .t-orange { background: linear-gradient(135deg, #FFB340, #FF9500); }
+    .t-teal { background: linear-gradient(135deg, #64D2FF, #30B0C7); }
+    .t-pink { background: linear-gradient(135deg, #FF6482, #FF2D55); }
+
+    .stats { margin-top: 0; }
+    .stats-card { border: 0; border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); }
+    .stat + .stat { border-left: .5px solid var(--line); }
+    .stat-icon { border-radius: 22%; background: rgba(0,122,255,.1); color: var(--sky); }
+    .stat.urgent .stat-icon { background: rgba(255,149,0,.14); color: #C93400; }
+    .stat b { font-weight: 700; }
+    .text-link { color: var(--sky); font-weight: 600; }
+    .cat { border: 0; border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); transition: transform .35s var(--ease), box-shadow .35s; }
+    .cat:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 20px 40px rgba(0,0,0,.10); border-color: transparent; }
+    .cat:active { transform: scale(.97); }
+    .cat-img { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 0; }
+    .cat-img .tile { width: 52px; height: 52px; }
+    .cat-count { background: var(--ice); border: 0; color: var(--muted); font-weight: 600; }
+    .cat h3 { font-weight: 700; }
+    .soon-band { background: transparent; border: 0; padding: 40px 0 0; margin-top: 64px; }
+    .soon a { border: 0; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05); transition: transform .3s var(--ease), box-shadow .3s; }
+    .soon a:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 16px 32px rgba(0,0,0,.09); }
+    .soon a:active { transform: scale(.98); }
+    .date { background: #fff; color: #FF3B30; border-radius: 14px; box-shadow: inset 0 0 0 .5px var(--line); }
+    .date small { color: #FF3B30; opacity: 1; font-weight: 600; }
+    .date b { color: var(--text); font-weight: 600; }
+    .tag { background: rgba(0,122,255,.1); color: var(--sky); border-radius: 999px; }
+    .tag.warn { background: rgba(255,59,48,.1); color: #D70015; }
+    .how-img { border-radius: 28px; background-color: #D1D1D6; }
+    .steps li { border-top-color: var(--line); }
+    .steps li:last-child { border-bottom-color: var(--line); }
+    .steps li::before { background: var(--sky); }
+    .partner { border: 0; border-radius: 22px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); }
+    .partner .btn-white { background: var(--sky); color: #fff; }
+    .partner .btn-white:hover { background: var(--sky-dark); }
+    footer { background: transparent; border-top: .5px solid var(--line); }
+
+    /* 往下捲時區塊淡入 */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+    .reveal.is-in { opacity: 1; transform: none; }
+
+    ::view-transition-old(root) { animation: push-old .4s var(--ease) both; }
+    ::view-transition-new(root) { animation: push-new .4s var(--ease) both; }
+    @keyframes push-old { to { transform: translateX(-24%); opacity: .6; } }
+    @keyframes push-new { from { transform: translateX(100%); } }
+
+    @media (max-width: 960px) {
+      .hero-body { grid-template-columns: 1fr; }
+      .hero-stack { height: 300px; }
+      .stack-card:nth-child(2) { top: 98px; }
+      .stack-card:nth-child(3) { top: 196px; }
+    }
+    @media (max-width: 640px) {
+      .nav { padding: 12px 16px; }
+      .hero-stack { display: none; }
+      .stack-card { padding: 14px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+    }
   </style>
 </head>
 <body>
 
-  <header class="hero">
-    <div class="wrap nav">
+  <div class="nav" id="topNav">
       <a class="brand" href="/" aria-label="益起出發 首頁">
         <span class="brand-mark">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 11.3 21 3.5l-4.7 17.3-5.2-5.4-3 3.7v-5.6l9.8-9.4-10.6 6.9z" fill="#fff"/></svg>
@@ -241,7 +349,8 @@
         <a id="accountLink" href="/app?login=1">登入</a>
         <a class="btn btn-sky" href="/app">開始查詢</a>
       </nav>
-    </div>
+  </div>
+  <header class="hero">
 
     <div class="wrap hero-body">
       <div class="hero-inner">
@@ -263,6 +372,7 @@
           <a href="/app?group=MED">醫學生專區</a>
         </div>
       </div>
+      <div class="hero-stack" id="heroStack" aria-label="即將截止的項目"></div>
     </div>
   </header>
 
@@ -284,7 +394,7 @@
       </div>
     </section>
 
-    <section class="wrap section" id="categories" aria-labelledby="catTitle">
+    <section class="reveal wrap section" id="categories" aria-labelledby="catTitle">
       <div class="section-head">
         <div>
           <h2 id="catTitle">你在找哪一種支持？</h2>
@@ -294,25 +404,25 @@
       </div>
       <div class="cats">
         <a class="cat" href="/app?fundingType=獎學金">
-          <div class="cat-img"><span class="cat-count" data-type="獎學金"></span></div>
+          <div class="cat-img"><span class="tile t-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/><path d="M22 9.5V15"/></svg></span><span class="cat-count" data-type="獎學金"></span></div>
           <div class="cat-body"><h3>獎助學金</h3><p>基金會、企業與學校提供，含清寒與弱勢學生專屬名額。</p></div>
         </a>
         <a class="cat" href="/app?fundingType=政府補助">
-          <div class="cat-img"><span class="cat-count" data-type="政府補助"></span></div>
+          <div class="cat-img"><span class="tile t-indigo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg></span><span class="cat-count" data-type="政府補助"></span></div>
           <div class="cat-body"><h3>政府補助</h3><p>中央與縣市的青年、創業、活動與研發補助計畫。</p></div>
         </a>
         <a class="cat" href="/app?fundingType=競賽獎金">
-          <div class="cat-img"><span class="cat-count" data-type="競賽獎金"></span></div>
+          <div class="cat-img"><span class="tile t-orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8.5 20h7M10 17h4v3h-4z"/></svg></span><span class="cat-count" data-type="競賽獎金"></span></div>
           <div class="cat-body"><h3>比賽與競賽</h3><p>創業、設計、研究與社會創新競賽，個人或團隊都能參加。</p></div>
         </a>
         <a class="cat" href="/app?keyword=海外">
-          <div class="cat-img"><span class="cat-count" id="overseasCount"></span></div>
+          <div class="cat-img"><span class="tile t-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13.5 21 6l-4.5 13-4-5-3 3v-4.5l8.5-7.5-9.5 6z"/></svg></span><span class="cat-count" id="overseasCount"></span></div>
           <div class="cat-body"><h3>海外交流</h3><p>出國研修、志工服務、國際交流與海外圓夢計畫。</p></div>
         </a>
       </div>
     </section>
 
-    <section class="soon-band" aria-labelledby="soonTitle">
+    <section class="reveal soon-band" aria-labelledby="soonTitle">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -327,7 +437,7 @@
       </div>
     </section>
 
-    <section class="wrap section" id="how" aria-labelledby="howTitle">
+    <section class="reveal wrap section" id="how" aria-labelledby="howTitle">
       <div class="how">
         <div class="how-img" role="img" aria-label="學生一起討論" style="background-image:url('https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=1100&q=70')"></div>
         <div>
@@ -342,7 +452,7 @@
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="partnerTitle">
+    <section class="reveal wrap" aria-labelledby="partnerTitle">
       <div class="partner">
         <div>
           <h2 id="partnerTitle">你是主辦單位嗎？</h2>
@@ -390,6 +500,7 @@
   </footer>
 
   <script>
+    const SVG = {"cap": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 9.5 12 5l10 4.5-10 4.5z\"/><path d=\"M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5\"/><path d=\"M22 9.5V15\"/></svg>", "bank": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 9.5 12 4l9 5.5\"/><path d=\"M5 10v8M9.5 10v8M14.5 10v8M19 10v8\"/><path d=\"M3 20h18\"/></svg>", "trophy": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 4h8v5a4 4 0 0 1-8 0z\"/><path d=\"M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4\"/><path d=\"M12 13v4M8.5 20h7M10 17h4v3h-4z\"/></svg>", "plane": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13.5 21 6l-4.5 13-4-5-3 3v-4.5l8.5-7.5-9.5 6z\"/></svg>"};
     const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const getJson = async (url) => {
       const res = await fetch(url, { credentials: 'same-origin' });
@@ -421,6 +532,16 @@
           if (!n) el.remove();
         });
         document.getElementById('overseasCount').textContent = `${overseas.total} 筆`;
+
+        const stack = document.getElementById('heroStack');
+        const TILE = { MED: 't-pink', SCH: 't-blue', TW: 't-indigo', GL: 't-teal', BH: 't-orange' };
+        const ICONS = { 獎學金: 'cap', 政府補助: 'bank', 競賽獎金: 'trophy' };
+        stack.innerHTML = open.slice(0, 3).map((g) => `
+          <a class="stack-card" href="/app?open=${encodeURIComponent(g.id)}">
+            <span class="tile ${TILE[g.group] || 't-blue'}">${SVG[ICONS[g.fundingType] || 'plane']}</span>
+            <span style="min-width:0;flex:1"><b>${esc(g.name)}</b><small>${esc(g.organization)}</small></span>
+            <span class="stack-pill${g.daysLeft > 14 ? ' calm' : ''}">${g.daysLeft === 0 ? '今天截止' : `剩 ${g.daysLeft} 天`}</span>
+          </a>`).join('');
 
         const list = document.getElementById('soonList');
         if (open.length === 0) {
@@ -459,6 +580,18 @@
       } catch {}
     }
     init();
+
+    // 導覽列捲動後出現分隔線；區塊進入畫面時淡入
+    const topNav = document.getElementById('topNav');
+    addEventListener('scroll', () => topNav.classList.toggle('is-scrolled', scrollY > 8), { passive: true });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+    }
   </script>
 </body>
 </html>

@@ -18,36 +18,22 @@
       theme: {
         extend: {
           colors: {
-            // 主色：墨色（文字、主要按鈕）
-            navy: {
-              950: '#0E1116',
-              900: '#161B22',
-              800: '#232A33',
-              700: '#3A434F',
-            },
-            // 強調色：深青綠（連結、選取狀態）。覆蓋 Tailwind 原本的 sky，整站一起換色
+            // iOS 系統色：文字（label）
+            navy: { 950: '#000000', 900: '#1C1C1E', 800: '#2C2C2E', 700: '#48484A' },
+            // iOS systemBlue
             sky: {
-              50: '#EEF6F3',
-              100: '#D7ECE4',
-              200: '#B0D9CA',
-              300: '#82C1AB',
-              400: '#4FA58A',
-              500: '#22886D',
-              600: '#17715A',
-              700: '#125B49',
-              800: '#0F4A3C',
-              900: '#0B372D',
+              50: '#EBF4FF', 100: '#D7E9FF', 200: '#B0D3FF', 300: '#7DB8FF', 400: '#409AFF',
+              500: '#0A84FF', 600: '#007AFF', 700: '#0062CC', 800: '#004EA3', 900: '#003A7A',
             },
-            hope: {
-              50: '#F6F6F3',
-              100: '#EEF6F3',
-              200: '#D7ECE4',
-              500: '#22886D',
-              600: '#17715A',
-            }
+            // iOS 灰階（systemGray）
+            slate: {
+              50: '#F9F9FB', 100: '#F2F2F7', 200: '#E5E5EA', 300: '#D1D1D6', 400: '#AEAEB2',
+              500: '#8E8E93', 600: '#636366', 700: '#48484A', 800: '#3A3A3C', 900: '#1C1C1E',
+            },
+            hope: { 50: '#F2F2F7', 100: '#EBF4FF', 200: '#D7E9FF', 500: '#0A84FF', 600: '#007AFF' },
           },
           fontFamily: {
-            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"PingFang TC"', '"Noto Sans TC"', '"Microsoft JhengHei"', 'sans-serif'],
           }
         }
       }
@@ -75,13 +61,122 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* ================= iOS 風格（2026-12-25） ================= */
+    @view-transition { navigation: auto; }
+    :root { --ios-blue: #007AFF; --ios-bg: #F2F2F7; --ios-sep: rgba(60,60,67,.18); --ios-ease: cubic-bezier(.32,.72,0,1); }
+    html { background: var(--ios-bg); }
+    body {
+      background-color: var(--ios-bg) !important;
+      color: #1C1C1E !important;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif !important;
+      letter-spacing: 0 !important;
+      animation: ios-page-in .45s var(--ios-ease) backwards;
+    }
+    @keyframes ios-page-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* 霧面導覽列，往下捲時中間出現小標題 */
+    header.sticky { background: rgba(249,249,251,.78) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: .5px solid transparent !important; transition: border-color .2s; }
+    header.sticky.is-scrolled { border-bottom-color: var(--ios-sep) !important; }
+    .ios-nav-title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -40%); opacity: 0; font-weight: 600; font-size: 17px; pointer-events: none; transition: opacity .25s, transform .25s var(--ios-ease); white-space: nowrap; }
+    header.sticky.is-scrolled .ios-nav-title { opacity: 1; transform: translate(-50%, -50%); }
+    @media (max-width: 420px) { .ios-nav-title { display: none; } }
+
+    .ios-large-title { font-size: clamp(32px, 6vw, 40px); line-height: 1.12; font-weight: 700; letter-spacing: -.02em; color: #1C1C1E; }
+    .ios-card { background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 20px rgba(0,0,0,.05); }
+    .ios-search { background: rgba(118,118,128,.12) !important; border: 0 !important; border-radius: 12px !important; }
+    .ios-search:focus { background: rgba(118,118,128,.16) !important; }
+
+    /* 分段控制（Segmented control） */
+    .ios-segmented { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: rgba(118,118,128,.12); overflow-x: auto; max-width: 100%; width: max-content; }
+    .ios-seg-item { position: relative; padding: 6px 14px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #1C1C1E; white-space: nowrap; transition: background-color .25s var(--ios-ease), box-shadow .25s; }
+    .ios-seg-item[aria-selected="true"] { background: #fff; font-weight: 600; box-shadow: 0 3px 8px rgba(0,0,0,.12), 0 1px 1px rgba(0,0,0,.04); }
+    .ios-seg-item .facet-count { color: #8E8E93; font-size: 12px; margin-left: 2px; }
+
+    /* iOS 開關 */
+    .ios-switch { -webkit-appearance: none; appearance: none; position: relative; width: 51px; height: 31px; border-radius: 999px; background: rgba(120,120,128,.16); cursor: pointer; transition: background-color .25s; flex: none; }
+    .ios-switch::before { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,.15), 0 3px 1px rgba(0,0,0,.06); transition: transform .3s var(--ios-ease); }
+    .ios-switch:checked { background: #34C759; }
+    .ios-switch:checked::before { transform: translateX(20px); }
+
+    /* 卡片：上方圖片（照片、標誌或分類圖示），下方文字 */
+    .ios-media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .ios-media-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ios-ease); }
+    .ios-media-icon { font-size: 40px; color: rgba(255,255,255,.92); }
+    .ios-media-logo { background: linear-gradient(180deg, #FFFFFF, #F2F2F7); }
+    .ios-media-logo img { max-width: 62%; max-height: 52%; object-fit: contain; }
+    .ios-glass { background: rgba(255,255,255,.72); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); }
+    .ios-dark-glass { background: rgba(30,30,32,.45); color: #fff; -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+    .ios-tint-blue { background: linear-gradient(135deg, #5AC8FA, #007AFF); }
+    .ios-tint-pink { background: linear-gradient(135deg, #FF6482, #FF2D55); }
+    .ios-tint-indigo { background: linear-gradient(135deg, #7D7AFF, #5856D6); }
+    .ios-tint-teal { background: linear-gradient(135deg, #64D2FF, #30B0C7); }
+    .ios-tint-green { background: linear-gradient(135deg, #4CD964, #28A745); }
+    .ios-tint-orange { background: linear-gradient(135deg, #FFB340, #FF9500); }
+    .ios-tint-gray { background: linear-gradient(135deg, #AEAEB2, #8E8E93); }
+    .ios-squircle { border-radius: 22%; display: flex; align-items: center; justify-content: center; color: #fff; flex: none; overflow: hidden; }
+    .ios-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .ios-card-hover { transition: transform .3s var(--ios-ease), box-shadow .3s; }
+    @media (hover: hover) {
+      .ios-card-hover:hover { box-shadow: 0 2px 4px rgba(0,0,0,.04), 0 16px 36px rgba(0,0,0,.10); transform: translateY(-2px); }
+      .ios-card-hover:hover .ios-media-photo { transform: scale(1.04); }
+    }
+
+    /* 按下去會稍微縮小 */
+    button, a, .ios-press { -webkit-tap-highlight-color: transparent; }
+    .ios-press, button { transition: transform .18s var(--ios-ease), background-color .2s, color .2s, box-shadow .2s; }
+    .ios-press:active, button:active:not([class*="translate"]) { transform: scale(.96); }
+    .ios-card-hover:active { transform: scale(.98); }
+
+    /* 卡片依序浮上來 */
+    .ios-enter { animation: ios-rise .55s var(--ios-ease) backwards; animation-delay: calc(var(--i, 0) * 35ms); }
+    @keyframes ios-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+
+    /* 視窗：手機從下方滑上來（Sheet），電腦淡入放大 */
+    .ios-modal > div:first-child { background: rgba(0,0,0,.32) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .ios-modal:not(.hidden) > div:first-child { animation: ios-fade .3s ease both; }
+    .ios-modal:not(.hidden) > div.relative > div { animation: ios-zoom .38s var(--ios-ease) both; }
+    .ios-modal.is-closing > div:first-child { animation: ios-fade-out .26s ease both; }
+    .ios-modal.is-closing > div.relative > div { animation: ios-zoom-out .26s ease both; }
+    .ios-modal > div.relative > div { border-radius: 22px !important; border: 0 !important; }
+    @keyframes ios-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ios-fade-out { from { opacity: 1; } to { opacity: 0; } }
+    @keyframes ios-zoom { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes ios-zoom-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.96); } }
+    @keyframes ios-sheet-up { from { transform: translateY(100%); } to { transform: none; } }
+    @keyframes ios-sheet-down { from { transform: none; } to { transform: translateY(100%); } }
+    .ios-grabber { display: none; }
+    @media (max-width: 639px) {
+      .ios-modal > div.relative { align-items: flex-end !important; padding: 0 !important; padding-top: 48px !important; }
+      .ios-modal > div.relative > div { margin: 0 !important; max-width: 100% !important; border-radius: 22px 22px 0 0 !important; }
+      .ios-modal:not(.hidden) > div.relative > div { animation: ios-sheet-up .45s var(--ios-ease) both; }
+      .ios-modal.is-closing > div.relative > div { animation: ios-sheet-down .3s ease-in both; }
+      .ios-grabber { display: block; position: absolute; top: 7px; left: 50%; width: 36px; height: 5px; margin-left: -18px; border-radius: 3px; background: rgba(60,60,67,.3); z-index: 20; }
+    }
+    #drawerOverlay:not(.hidden) aside { animation: ios-drawer-in .4s var(--ios-ease) both; }
+    #drawerOverlay:not(.hidden) #drawerBackdrop { animation: ios-fade .3s ease both; }
+    #drawerOverlay.is-closing aside { animation: ios-drawer-out .26s ease-in both; }
+    #drawerOverlay.is-closing #drawerBackdrop { animation: ios-fade-out .26s ease both; }
+    @keyframes ios-drawer-in { from { transform: translateX(-100%); } to { transform: none; } }
+    @keyframes ios-drawer-out { from { transform: none; } to { transform: translateX(-100%); } }
+
+    /* 換頁：新頁面從右邊推進來 */
+    ::view-transition-old(root) { animation: ios-push-old .4s var(--ios-ease) both; }
+    ::view-transition-new(root) { animation: ios-push-new .4s var(--ios-ease) both; }
+    @keyframes ios-push-old { to { transform: translateX(-24%); opacity: .6; } }
+    @keyframes ios-push-new { from { transform: translateX(100%); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-sky-200 selection:text-navy-900">
 
   <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+    <div class="relative max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <span class="ios-nav-title" aria-hidden="true">找獎學金、補助和比賽</span>
       
       <!-- Left: Hamburger & Brand Logo -->
       <div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
@@ -90,19 +185,19 @@
         </button>
 
         <a href="/" title="回到介紹頁" class="flex items-center gap-2 sm:gap-2.5 group min-w-0">
-          <div class="w-9 h-9 shrink-0 rounded-xl bg-navy-900 flex items-center justify-center text-white">
+          <div class="w-9 h-9 shrink-0 ios-squircle ios-tint-blue">
             <i class="fa-solid fa-paper-plane text-sm"></i>
           </div>
           <div class="flex flex-col min-w-0">
             <span class="text-lg font-black tracking-tight text-navy-900 leading-none whitespace-nowrap">益起出發</span>
-            <span class="max-[379px]:hidden text-[10px] font-bold tracking-wider text-sky-600 mt-1 whitespace-nowrap">Together For better</span>
+            <span class="max-[379px]:hidden text-[10px] font-semibold tracking-wide text-slate-500 mt-1 whitespace-nowrap">Together For better</span>
           </div>
         </a>
       </div>
 
       <!-- Right: CTA & Login -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <button onclick="openAuthModal()" class="shrink-0 px-3 sm:px-4 py-2 rounded-full border border-slate-300 hover:border-navy-900 bg-white text-navy-900 text-sm font-semibold transition whitespace-nowrap">
+        <button onclick="openAuthModal()" class="shrink-0 px-3.5 sm:px-4 py-1.5 rounded-full bg-sky-600/10 hover:bg-sky-600/15 text-sky-600 text-[15px] font-semibold transition whitespace-nowrap">
           <span id="userStatusText">登入 / 註冊</span>
         </button>
       </div>
@@ -166,16 +261,16 @@
   </div>
 
   <!-- ==================== 2. 頁首：一句話找資源 ==================== -->
-  <section class="bg-white border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8 sm:pt-14 sm:pb-10">
-      <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-navy-900 leading-tight">找獎學金、補助和比賽</h1>
-      <p class="mt-3 text-sm sm:text-base text-slate-600 max-w-2xl leading-relaxed">
+  <section>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-4 sm:pt-12 sm:pb-6">
+      <h1 id="pageLargeTitle" class="ios-large-title">找獎學金、補助和比賽</h1>
+      <p class="mt-2 text-[15px] sm:text-[17px] text-slate-500 max-w-2xl leading-relaxed">
         目前收錄 <strong class="text-navy-900"><span id="heroTotalCount">—</span> 筆</strong>，其中 <strong class="text-navy-900"><span id="heroVerifiedCount">—</span> 筆</strong>已查證最新時程。每筆都附官方網站，申請前請以主辦單位公告為準。
       </p>
       <span id="statTotalDbCount" hidden></span><span id="statActiveCount" hidden></span><span id="statVerifiedCount" hidden></span>
 
       <div id="ai-smart-bar" class="mt-6 max-w-3xl">
-        <form onsubmit="handleAISmartFilter(event)" class="flex flex-col sm:flex-row gap-2 rounded-2xl border border-slate-300 bg-white p-1.5 focus-within:border-navy-900 transition">
+        <form onsubmit="handleAISmartFilter(event)" class="ios-card flex flex-col sm:flex-row gap-2 p-2 transition focus-within:shadow-lg">
           <label for="aiPromptInput" class="sr-only">描述你的情況</label>
           <textarea
             id="aiPromptInput"
@@ -185,18 +280,18 @@
             onkeydown="if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); handleAISmartFilter(event); }"
             class="flex-1 min-h-[68px] sm:min-h-[44px] px-3.5 py-2.5 bg-transparent text-navy-900 placeholder-slate-400 text-sm sm:text-base leading-relaxed resize-none focus:outline-none"
           ></textarea>
-          <button id="aiSmartBtn" type="submit" class="px-6 py-2.5 rounded-xl bg-navy-900 hover:bg-sky-700 text-white font-bold text-sm transition flex items-center justify-center gap-2 shrink-0">
+          <button id="aiSmartBtn" type="submit" class="px-6 py-3 rounded-[14px] bg-sky-600 hover:bg-sky-700 text-white font-semibold text-[15px] transition flex items-center justify-center gap-2 shrink-0">
             <i id="aiSmartIcon" class="fa-solid fa-magnifying-glass"></i>
             <span id="aiSmartBtnText">幫我找</span>
           </button>
         </form>
-        <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs sm:text-sm text-slate-500">
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-[13px] sm:text-sm text-slate-500">
           <span>試試看：</span>
-          <button onclick="fillAndRunSmartPrompt('臺北醫學大學醫學系二年級，尋找研究補助或海外見習機會')" class="underline decoration-slate-300 underline-offset-4 hover:text-navy-900 hover:decoration-navy-900">醫學系的研究與見習</button>
-          <button onclick="fillAndRunSmartPrompt('低收入戶，大學三年級，尋找可補貼生活費之獎學金')" class="underline decoration-slate-300 underline-offset-4 hover:text-navy-900 hover:decoration-navy-900">清寒生活費獎學金</button>
-          <button onclick="fillAndRunSmartPrompt('三人學生團隊，關注 AI 與醫療應用，擬參加競賽')" class="underline decoration-slate-300 underline-offset-4 hover:text-navy-900 hover:decoration-navy-900">三人團隊的 AI 醫療比賽</button>
+          <button onclick="fillAndRunSmartPrompt('臺北醫學大學醫學系二年級，尋找研究補助或海外見習機會')" class="ios-press px-3 py-1 rounded-full bg-white text-sky-600 font-medium shadow-sm">醫學系的研究與見習</button>
+          <button onclick="fillAndRunSmartPrompt('低收入戶，大學三年級，尋找可補貼生活費之獎學金')" class="ios-press px-3 py-1 rounded-full bg-white text-sky-600 font-medium shadow-sm">清寒生活費獎學金</button>
+          <button onclick="fillAndRunSmartPrompt('三人學生團隊，關注 AI 與醫療應用，擬參加競賽')" class="ios-press px-3 py-1 rounded-full bg-white text-sky-600 font-medium shadow-sm">三人團隊的 AI 醫療比賽</button>
         </div>
-        <div id="aiFilterInsight" class="hidden mt-3 flex items-start justify-between gap-2 text-xs text-slate-600 bg-hope-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
+        <div id="aiFilterInsight" class="hidden mt-3 flex items-start justify-between gap-2 text-[13px] text-slate-600 ios-card px-4 py-3">
           <span id="aiFilterInsightText"></span>
           <button onclick="document.getElementById('aiFilterInsight').classList.add('hidden')" class="text-slate-400 hover:text-navy-900 shrink-0">收起</button>
         </div>
@@ -208,7 +303,7 @@
   <main id="competitions-section" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
 
     <!-- AI 推薦結果（POST /api/recommend） -->
-    <section id="recPanel" class="hidden mb-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6" aria-live="polite">
+    <section id="recPanel" class="hidden mb-8 ios-card p-5 sm:p-6" aria-live="polite">
       <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
         <div class="min-w-0">
           <h2 class="text-base sm:text-lg font-black text-navy-900">推薦結果</h2>
@@ -228,13 +323,13 @@
 
     <!-- 篩選列：類型頁籤 + 一排工具，其餘條件放在「篩選」視窗 -->
     <div class="mb-6">
-      <div id="fundingTypeTabs" role="tablist" aria-label="資料類型" class="flex items-end gap-1 overflow-x-auto no-scrollbar border-b border-slate-200"></div>
+      <div id="fundingTypeTabs" role="tablist" aria-label="資料類型" class="ios-segmented no-scrollbar"></div>
 
       <div class="mt-4 flex flex-wrap items-center gap-2">
         <div class="relative w-full sm:w-72">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
           <input id="searchInput" type="search" placeholder="搜尋名稱或主辦單位" aria-label="搜尋名稱或主辦單位"
-            class="w-full pl-9 pr-8 py-2 bg-white border border-slate-300 focus:border-navy-900 rounded-full text-sm text-navy-900 placeholder-slate-400 focus:outline-none transition" />
+            class="ios-search w-full pl-9 pr-8 py-2 text-[15px] text-navy-900 placeholder-slate-500 focus:outline-none transition" />
           <button id="clearSearchBtn" aria-label="清除搜尋" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 text-xs">
             <i class="fa-solid fa-xmark"></i>
           </button>
@@ -242,14 +337,14 @@
 
         <button id="medChip" onclick="setFilter('group', state.group === 'MED' ? '' : 'MED')" class="px-3.5 py-2 rounded-full border text-sm transition"></button>
 
-        <button onclick="openAdvFilterModal()" class="px-3.5 py-2 rounded-full border border-slate-300 hover:border-navy-900 bg-white text-navy-900 text-sm font-semibold transition inline-flex items-center gap-1.5">
+        <button onclick="openAdvFilterModal()" class="px-3.5 py-2 rounded-full bg-white shadow-sm text-sky-600 text-sm font-semibold transition inline-flex items-center gap-1.5">
           <i class="fa-solid fa-sliders text-xs"></i>
           <span>篩選</span>
-          <span id="advFilterBadge" class="hidden min-w-[18px] px-1.5 rounded-full bg-navy-900 text-white text-[11px] leading-[18px] text-center">1</span>
+          <span id="advFilterBadge" class="hidden min-w-[18px] px-1.5 rounded-full bg-sky-600 text-white text-[11px] leading-[18px] text-center">1</span>
         </button>
 
         <label class="inline-flex items-center gap-2 cursor-pointer select-none px-1 text-sm text-slate-700">
-          <input id="openOnlyToggle" type="checkbox" onchange="setFilter('openOnly', this.checked)" class="w-4 h-4 accent-navy-900" />
+          <input id="openOnlyToggle" type="checkbox" onchange="setFilter('openOnly', this.checked)" class="ios-switch" />
           <span>排除已截止</span>
           <span id="taipeiTodayBadge" class="sr-only">截止日未定的項目仍會顯示</span>
         </label>
@@ -258,12 +353,12 @@
 
         <div class="flex items-center gap-2 sm:ml-auto">
           <label for="sortSelect" class="sr-only">排序</label>
-          <select id="sortSelect" onchange="setFilter('sort', this.value)" class="pl-3 pr-8 py-2 rounded-full border border-slate-300 bg-white text-sm text-navy-900 focus:outline-none focus:border-navy-900 cursor-pointer">
+          <select id="sortSelect" onchange="setFilter('sort', this.value)" class="pl-3 pr-8 py-2 rounded-full border-0 bg-white shadow-sm text-sm text-navy-900 focus:outline-none cursor-pointer">
             <option value="recommended">推薦排序</option>
             <option value="deadlineAsc">截止日最近</option>
             <option value="amountDesc">金額最高</option>
           </select>
-          <div class="inline-flex rounded-full border border-slate-300 bg-white p-0.5">
+          <div class="inline-flex rounded-[10px] bg-[rgba(118,118,128,.12)] p-0.5">
             <button id="viewGridBtn" onclick="setViewMode('grid')" aria-label="卡片檢視" class="px-2.5 py-1.5 rounded-full text-xs font-bold transition">
               <i class="fa-solid fa-border-all"></i>
             </button>
@@ -277,7 +372,7 @@
       <div class="mt-3 flex flex-wrap items-center gap-2 text-sm">
         <span class="text-slate-500">共 <strong id="resultCountText" class="text-navy-900">0</strong> 筆</span>
         <div id="activeFilterChips" class="flex flex-wrap items-center gap-1.5"></div>
-        <button onclick="resetFilters()" class="text-xs text-slate-500 underline underline-offset-4 hover:text-navy-900">清除條件</button>
+        <button onclick="resetFilters()" class="text-[13px] text-sky-600 font-medium">清除條件</button>
       </div>
 
       <!-- 以下控制項保留給程式使用，畫面上改由「篩選」視窗操作 -->
@@ -306,7 +401,7 @@
     </div>
 
     <!-- Pagination & Page Size Control Bar -->
-    <div id="paginationBar" class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div id="paginationBar" class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="text-xs text-slate-600 font-medium">
         目前顯示第 <strong id="pageRangeStart" class="text-navy-900">1</strong> - <strong id="pageRangeEnd" class="text-navy-900">24</strong> 筆，共 <strong id="pageTotalFiltered" class="text-sky-600 font-black">0</strong> 筆符合（資料庫共 <strong id="pageTotalDb">0</strong> 筆）
       </div>
@@ -334,7 +429,7 @@
     </div>
 
     <!-- Empty State -->
-    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center my-4">
+    <div id="emptyState" class="hidden ios-card p-12 text-center my-4">
       <div class="w-12 h-12 rounded-full bg-sky-50 text-sky-500 flex items-center justify-center mx-auto mb-3 text-xl">
         <i class="fa-solid fa-magnifying-glass"></i>
       </div>
@@ -348,20 +443,20 @@
   </main>
 
   <!-- ==================== 4. 主辦單位 ==================== -->
-  <section id="b2b-section" class="border-t border-slate-200 bg-white">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <section id="b2b-section" class="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-12">
+    <div class="ios-card px-6 py-7 sm:px-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div>
         <h2 class="text-lg sm:text-xl font-black text-navy-900">你是主辦單位嗎？</h2>
         <p class="text-sm text-slate-600 mt-1">學校、基金會或企業的獎助和比賽，可以免費刊登在這裡，讓更多學生看到。</p>
       </div>
-      <button onclick="openHostModal('免費張貼賽事')" class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-navy-900 hover:bg-sky-700 text-white font-bold text-sm transition">
+      <button onclick="openHostModal('免費張貼賽事')" class="self-start sm:self-auto px-5 py-2.5 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">
         聯絡我們刊登
       </button>
     </div>
   </section>
 
   <!-- ==================== 6. DEEP NAVY HOPE FOOTER ==================== -->
-  <footer id="footer-section" class="bg-hope-50 text-slate-600 border-t border-slate-200 py-12 text-sm">
+  <footer id="footer-section" class="text-slate-600 border-t border-[rgba(60,60,67,.18)] py-12 text-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
       
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-200 items-start">
@@ -392,7 +487,7 @@
               placeholder="你的 Email" 
               class="flex-1 px-3.5 py-2 rounded-full bg-white border border-slate-300 text-navy-900 placeholder-slate-400 text-sm focus:outline-none focus:border-navy-900"
             />
-            <button type="submit" class="px-4 py-2 rounded-full bg-navy-900 hover:bg-sky-700 text-white font-bold text-sm transition shrink-0">
+            <button type="submit" class="px-4 py-2 rounded-full bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition shrink-0">
               訂閱
             </button>
           </form>
@@ -416,7 +511,7 @@
   </footer>
 
   <!-- ==================== ADVANCED FILTER MODAL ==================== -->
-  <div id="advFilterModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+  <div id="advFilterModal" class="ios-modal fixed inset-0 z-50 hidden overflow-y-auto">
     <div onclick="closeAdvFilterModal()" class="fixed inset-0 bg-navy-950/50 backdrop-blur-xs"></div>
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative w-full max-w-3xl bg-white text-navy-900 rounded-2xl shadow-2xl border border-sky-100 z-10 overflow-hidden my-6">
@@ -436,7 +531,7 @@
 
         <div class="px-6 py-4 bg-hope-50 border-t border-slate-100 flex items-center justify-between">
           <button onclick="resetFilters(); closeAdvFilterModal();" class="text-xs font-bold text-slate-500 hover:text-navy-900">清除全部條件</button>
-          <button onclick="closeAdvFilterModal()" class="px-6 py-2 rounded-xl bg-navy-900 hover:bg-sky-600 text-white text-xs sm:text-sm font-bold transition">
+          <button onclick="closeAdvFilterModal()" class="px-6 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold transition">
             查看 <span id="advResultCount">0</span> 筆結果
           </button>
         </div>
@@ -446,14 +541,16 @@
   </div>
 
   <!-- ==================== DETAIL MODAL ==================== -->
-  <div id="detailModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+  <div id="detailModal" class="ios-modal fixed inset-0 z-50 hidden overflow-y-auto">
     <div onclick="closeDetailModal()" class="fixed inset-0 bg-navy-950/60 backdrop-blur-xs"></div>
 
     <div class="relative min-h-screen flex items-center justify-center p-3 sm:p-6">
       <div class="relative w-full max-w-3xl bg-white text-navy-900 rounded-2xl shadow-2xl overflow-hidden z-10 border border-sky-100 my-6">
 
         <!-- Header Cover -->
-        <div id="modalCover" class="px-6 sm:px-8 pt-6 pb-5 border-b border-slate-200 bg-white">
+        <div class="ios-grabber" aria-hidden="true"></div>
+        <div id="modalHero" class="relative"></div>
+        <div id="modalCover" class="px-6 sm:px-8 pt-5 pb-5 border-b border-[rgba(60,60,67,.18)] bg-white">
           <div class="flex items-start justify-between gap-3">
             <div class="flex flex-wrap items-center gap-1.5">
               <span id="modalCatBadge" class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold"></span>
@@ -461,10 +558,10 @@
               <span id="modalStatusBadge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold"></span>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button id="modalFavBtn" onclick="toggleFav(activeGrant && activeGrant.id)" aria-label="收藏" class="w-9 h-9 rounded-full hover:bg-rose-50 text-slate-500 hover:text-rose-500 flex items-center justify-center transition">
+              <button id="modalFavBtn" onclick="toggleFav(activeGrant && activeGrant.id)" aria-label="收藏" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:text-[#FF2D55] flex items-center justify-center transition">
                 <i id="modalFavIcon" class="fa-regular fa-heart"></i>
               </button>
-              <button onclick="closeDetailModal()" aria-label="關閉" class="w-9 h-9 rounded-full hover:bg-slate-100 text-slate-500 hover:text-navy-900 flex items-center justify-center transition">
+              <button onclick="closeDetailModal()" aria-label="關閉" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 hover:text-navy-900 flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
               </button>
             </div>
@@ -520,7 +617,7 @@
                   <i class="fa-solid fa-clipboard-check text-sky-600"></i>
                   <span>1. 檢查我的資格</span>
                 </button>
-                <button onclick="runGuide()" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-sky-600 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-2xs">
+                <button onclick="runGuide()" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition inline-flex items-center gap-1.5 shadow-2xs">
                   <i class="fa-solid fa-compass text-sky-300"></i>
                   <span>2. 準備方向</span>
                 </button>
@@ -647,7 +744,7 @@
 
   <!-- ==================== HOST / AUTH / ACCOUNT MODALS ==================== -->
   <!-- 主辦諮詢 -->
-  <div id="hostModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+  <div id="hostModal" class="ios-modal fixed inset-0 z-50 hidden overflow-y-auto">
     <div onclick="closeHostModal()" class="fixed inset-0 bg-navy-950/50 backdrop-blur-xs"></div>
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative w-full max-w-md bg-white rounded-2xl p-6 shadow-2xl z-10 border border-sky-100">
@@ -666,7 +763,7 @@
           </select>
           <textarea id="hostMessage" rows="3" maxlength="2000" placeholder="想說明的需求（選填）" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-sky-500"></textarea>
           <p id="hostError" class="hidden text-xs font-bold text-rose-600"></p>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-navy-900 hover:bg-sky-600 text-white font-bold transition disabled:opacity-50">
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition disabled:opacity-50">
             送出需求
           </button>
         </form>
@@ -675,7 +772,7 @@
   </div>
 
   <!-- 登入 / 註冊 -->
-  <div id="authModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+  <div id="authModal" class="ios-modal fixed inset-0 z-50 hidden overflow-y-auto">
     <div onclick="closeAuthModal()" class="fixed inset-0 bg-navy-950/60"></div>
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl z-10 overflow-hidden">
@@ -723,7 +820,7 @@
                 <button type="button" onclick="togglePassword('loginPassword', this)" aria-label="顯示密碼" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg text-slate-400 hover:text-navy-900"><i class="fa-regular fa-eye"></i></button>
               </div>
             </label>
-            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 hover:bg-sky-600 text-white font-bold transition disabled:opacity-50">登入</button>
+            <button type="submit" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition disabled:opacity-50">登入</button>
             <p class="text-center text-xs text-slate-500">還沒有帳號？<button type="button" onclick="switchAuthTab('register')" class="font-bold text-sky-600 hover:text-navy-900">免費註冊</button></p>
           </form>
 
@@ -761,7 +858,7 @@
   </div>
 
   <!-- 我的帳號 -->
-  <div id="accountModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+  <div id="accountModal" class="ios-modal fixed inset-0 z-50 hidden overflow-y-auto">
     <div onclick="closeAccountModal()" class="fixed inset-0 bg-navy-950/50 backdrop-blur-xs"></div>
     <div class="relative min-h-screen flex items-center justify-center p-4">
       <div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl z-10 border border-sky-100 overflow-hidden my-6">
@@ -805,7 +902,7 @@
               <label class="flex items-center gap-2"><input id="profileLowIncome" type="checkbox" class="accent-sky-600" /> 符合清寒或經濟弱勢條件</label>
               <label class="flex items-center gap-2"><input id="profileFemaleFounder" type="checkbox" class="accent-sky-600" /> 女性創辦人</label>
             </div>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-sky-600 text-white font-bold transition">儲存個人資料</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition">儲存個人資料</button>
           </form>
         </div>
       </div>
@@ -978,8 +1075,8 @@
     function renderFilterOptions() {
       // 資金類型頁籤
       $('fundingTypeTabs').innerHTML = [{ value: '', count: meta.totalInDb }, ...meta.fundingTypes].map((o) => `
-        <button role="tab" data-funding="${esc(o.value)}" onclick="setFilter('fundingType', ${arg(o.value)})" class="funding-tab tab-underline px-3 pb-3 pt-1 text-sm whitespace-nowrap transition">
-          ${o.value ? esc(o.value) : '全部'} <span class="facet-count text-slate-400 text-xs">${o.count}</span>
+        <button role="tab" data-funding="${esc(o.value)}" onclick="setFilter('fundingType', ${arg(o.value)})" class="funding-tab ios-seg-item">
+          ${o.value ? esc(o.value) : '全部'}<span class="facet-count">${o.count}</span>
         </button>`).join('');
 
       // 資料分類
@@ -1022,13 +1119,13 @@
       document.querySelectorAll('.funding-tab').forEach((b) => {
         const on = b.dataset.funding === state.fundingType;
         b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.className = `funding-tab tab-underline px-3 pb-3 pt-1 text-sm whitespace-nowrap transition ${on ? 'font-bold text-navy-900' : 'text-slate-500 hover:text-navy-900'}`;
+        b.className = 'funding-tab ios-seg-item';
       });
       const med = $('medChip');
       if (med) {
         const medCount = meta ? (meta.groups.find((x) => x.value === 'MED') || {}).count : '';
         const on = state.group === 'MED';
-        med.className = `px-3.5 py-2 rounded-full border text-sm transition inline-flex items-center gap-1.5 ${on ? 'border-navy-900 bg-navy-900 text-white font-semibold' : 'border-slate-300 bg-white text-navy-900 hover:border-navy-900'}`;
+        med.className = `px-3.5 py-2 rounded-full text-sm transition inline-flex items-center gap-1.5 ${on ? 'bg-sky-600 text-white font-semibold' : 'bg-white shadow-sm text-navy-900'}`;
         med.innerHTML = `<i class="fa-solid fa-user-doctor text-xs"></i>醫學生專區${medCount ? ` <span class="${on ? 'text-white/70' : 'text-slate-400'} text-xs">${medCount}</span>` : ''}`;
       }
       document.querySelectorAll('.group-tab').forEach((b) => {
@@ -1054,7 +1151,7 @@
       for (const [key, pill] of Object.entries(PILLS)) {
         const on = pill.on();
         const btn = $('pill-' + key);
-        btn.className = `px-3.5 py-2 rounded-full text-sm border transition inline-flex items-center gap-1.5 ${on ? 'font-semibold border-navy-900 bg-navy-900 text-white' : 'border-slate-300 bg-white text-navy-900 hover:border-navy-900'}`;
+        btn.className = `px-3.5 py-2 rounded-full text-sm transition inline-flex items-center gap-1.5 ${on ? 'font-semibold bg-sky-600 text-white' : 'bg-white shadow-sm text-navy-900'}`;
         btn.innerHTML = pill.label;
       }
 
@@ -1117,20 +1214,40 @@
       if (noCity && !noCity.startsWith('政府')) name = noCity;
       return name.charAt(0) || '益';
     }
+    const GROUP_TINT = { MED: 'ios-tint-pink', SCH: 'ios-tint-blue', TW: 'ios-tint-indigo', GL: 'ios-tint-teal', ESG: 'ios-tint-green', BH: 'ios-tint-orange' };
+    const tintOf = (g) => GROUP_TINT[g.group] || 'ios-tint-gray';
+    // 小方形圖示：有標誌放標誌，沒有就放分類圖示
     function orgMark(g, size = 'w-10 h-10') {
       if (g.logo) {
-        return `<span class="${size} shrink-0 rounded-lg border border-slate-200 bg-white flex items-center justify-center overflow-hidden">
-            <img src="${esc(g.logo)}" alt="" loading="lazy" class="max-w-[80%] max-h-[80%] object-contain" />
+        return `<span class="${size} ios-squircle bg-white" style="box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)">
+            <img src="${esc(g.logo)}" alt="" loading="lazy" class="max-w-[78%] max-h-[78%] object-contain" />
           </span>`;
       }
-      return `<span class="${size} shrink-0 rounded-lg bg-sky-50 text-sky-800 font-black flex items-center justify-center" aria-hidden="true">${esc(orgInitial(g))}</span>`;
+      return `<span class="${size} ios-squircle ${tintOf(g)}" aria-hidden="true"><i class="fa-solid ${esc(g.icon || 'fa-star')} text-[0.95em]"></i></span>`;
     }
+    // 卡片上方的圖：官方宣傳圖或分類照片 > 主辦單位標誌 > 分類色塊加圖示（照片載入失敗也會退回色塊）
+    function cardMedia(g, extraClass = '') {
+      if (hasLogo(g)) {
+        return `<div class="ios-media ios-media-logo ${extraClass}"><img src="${esc(g.logo)}" alt="${esc(g.organization)} 標誌" loading="lazy" /></div>`;
+      }
+      return `<div class="ios-media ${tintOf(g)} ${extraClass}">
+          <i class="fa-solid ${esc(g.icon || 'fa-star')} ios-media-icon" aria-hidden="true"></i>
+          <img src="${esc(coverPhoto(g))}" alt="" loading="lazy" class="ios-media-photo" onerror="this.remove()" />
+        </div>`;
+    }
+    function deadlinePill(g) {
+      const cls = g.status === 'closed' ? 'bg-slate-100 text-slate-500'
+        : g.status === 'open' && g.daysLeft <= 14 ? 'bg-[#FF3B30]/10 text-[#D70015]'
+        : g.status === 'open' ? 'bg-[#34C759]/12 text-[#1E7F37]' : 'bg-slate-100 text-slate-600';
+      return `<span class="ios-pill ${cls}"><i class="fa-regular fa-clock text-[10px]"></i>${esc(deadlineText(g))}</span>`;
+    }
+
     function statusTags(g) {
       const tags = [];
-      if (g.group === 'MED') tags.push('<span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-800">醫學生</span>');
+      if (g.group === 'MED') tags.push('<span class="px-2 py-0.5 rounded-full bg-[#FF2D55]/10 text-[#C9184A]">醫學生</span>');
       if (g.isCategory) tags.push('<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">比賽類別整理</span>');
-      if (g.status === 'closed') tags.push('<span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800">已截止</span>');
-      if (g.verifiedAt) tags.push('<span class="px-2 py-0.5 text-slate-500"><i class="fa-solid fa-check mr-0.5"></i>已查證</span>');
+      if (g.status === 'closed') tags.push('<span class="px-2 py-0.5 rounded-full bg-[#FF9500]/12 text-[#B25E00]">已截止</span>');
+      if (g.verifiedAt) tags.push('<span class="px-1 py-0.5 text-[#1E7F37]"><i class="fa-solid fa-circle-check mr-0.5"></i>已查證</span>');
       if (g.tracker) tags.push(`<span class="px-2 py-0.5 rounded-md bg-navy-900 text-white">追蹤中：${esc(g.tracker.status)}</span>`);
       return tags.join('');
     }
@@ -1158,58 +1275,40 @@
       const trackerTag = (g) => g.tracker ? `<span class="px-2 py-0.5 rounded-md bg-navy-900 text-sky-200 text-[10px] font-bold">追蹤中：${esc(g.tracker.status)}</span>` : '';
 
       if (state.viewMode === 'grid') {
-        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4';
-        grid.innerHTML = data.items.map((g) => `
-          <article onclick="openDetailModal(${arg(g.id)})" class="cursor-pointer group bg-white rounded-2xl border border-slate-200 hover:border-slate-400 transition p-5 flex flex-col">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                ${orgMark(g)}
-                <div class="min-w-0">
-                  <p class="text-xs text-slate-500 truncate">${esc(g.organization)}</p>
-                  <p class="text-xs text-slate-400 mt-0.5">${esc(g.fundingType)}</p>
-                </div>
-              </div>
-              <button onclick="event.stopPropagation(); toggleFav(${arg(g.id)})" aria-label="收藏" class="w-8 h-8 -mr-1.5 -mt-1 rounded-full hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center transition shrink-0">
+        grid.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+        grid.innerHTML = data.items.map((g, idx) => `
+          <article onclick="openDetailModal(${arg(g.id)})" style="--i:${Math.min(idx, 11)}" class="ios-enter ios-card ios-card-hover cursor-pointer group overflow-hidden flex flex-col">
+            <div class="relative">
+              ${cardMedia(g)}
+              <span class="absolute top-3 left-3 ios-pill ios-glass text-navy-900">${esc(g.fundingType)}</span>
+              <button onclick="event.stopPropagation(); toggleFav(${arg(g.id)})" aria-label="收藏" class="absolute top-2.5 right-2.5 w-9 h-9 rounded-full ios-glass text-navy-900 hover:text-[#FF2D55] flex items-center justify-center">
                 ${favIcon(g)}
               </button>
             </div>
-
-            <h3 class="mt-4 text-base font-bold text-navy-900 group-hover:text-sky-700 transition line-clamp-2 leading-snug">${esc(g.name)}</h3>
-            ${g.highlight ? `<p class="mt-1.5 text-sm text-slate-600 leading-relaxed line-clamp-2">${esc(g.highlight)}</p>` : ''}
-
-            <div class="mt-auto pt-4">
-              <dl class="grid grid-cols-2 gap-3 border-t border-slate-100 pt-4 text-xs">
-                <div class="min-w-0">
-                  <dt class="text-slate-400">${g.cash === 'grant' ? '金額' : '獎勵'}</dt>
-                  <dd class="mt-0.5 font-bold text-navy-900 text-sm truncate">${esc(amountText(g))}</dd>
-                </div>
-                <div class="min-w-0">
-                  <dt class="text-slate-400">截止</dt>
-                  <dd class="mt-0.5 font-bold text-sm truncate ${deadlineClass(g)}">${esc(deadlineText(g))}</dd>
-                </div>
-              </dl>
-              <div class="mt-3 flex flex-wrap items-center gap-1 text-[11px] font-medium">${statusTags(g)}</div>
+            <div class="p-4 sm:p-5 flex-1 flex flex-col">
+              <p class="text-[13px] text-slate-500 truncate">${esc(g.organization)}</p>
+              <h3 class="mt-1 text-[17px] font-semibold text-navy-900 line-clamp-2 leading-snug">${esc(g.name)}</h3>
+              ${g.highlight ? `<p class="mt-1.5 text-[15px] text-slate-600 leading-relaxed line-clamp-2">${esc(g.highlight)}</p>` : ''}
+              <div class="mt-auto pt-4 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[15px] font-semibold text-navy-900 truncate">${esc(amountText(g))}</span>
+                ${deadlinePill(g)}
+              </div>
+              <div class="mt-2.5 flex flex-wrap items-center gap-1 text-[11px] font-medium">${statusTags(g)}</div>
             </div>
           </article>`).join('');
       } else {
-        grid.className = 'bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100';
-        grid.innerHTML = data.items.map((g) => `
-          <article onclick="openDetailModal(${arg(g.id)})" class="cursor-pointer group p-4 sm:p-5 hover:bg-hope-50 transition flex items-start gap-4">
-            ${orgMark(g, 'w-11 h-11')}
-            <div class="flex-1 min-w-0">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <h3 class="text-sm sm:text-base font-bold text-navy-900 group-hover:text-sky-700 transition line-clamp-1">${esc(g.name)}</h3>
-                  <p class="text-xs text-slate-500 mt-0.5 truncate">${esc(g.organization)}・${esc(g.fundingType)}</p>
-                </div>
-                <button onclick="event.stopPropagation(); toggleFav(${arg(g.id)})" aria-label="收藏" class="w-8 h-8 rounded-full hover:bg-rose-50 text-slate-400 hover:text-rose-500 flex items-center justify-center shrink-0">${favIcon(g)}</button>
+        grid.className = 'ios-card overflow-hidden';
+        grid.innerHTML = data.items.map((g, idx) => `
+          <article onclick="openDetailModal(${arg(g.id)})" style="--i:${Math.min(idx, 11)}" class="ios-enter cursor-pointer group relative pl-4 hover:bg-slate-50 active:bg-slate-100 transition flex items-center gap-3.5">
+            ${orgMark(g, 'w-12 h-12 text-xl')}
+            <div class="flex-1 min-w-0 py-3.5 pr-3 flex items-center gap-3 ${idx ? 'border-t-[0.5px] border-[rgba(60,60,67,.18)]' : ''}">
+              <div class="flex-1 min-w-0">
+                <h3 class="text-[16px] font-semibold text-navy-900 line-clamp-1">${esc(g.name)}</h3>
+                <p class="text-[13px] text-slate-500 mt-0.5 truncate">${esc(g.organization)}・${esc(amountText(g))}</p>
+                <div class="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px] font-medium">${deadlinePill(g)}${statusTags(g)}</div>
               </div>
-              ${g.highlight ? `<p class="text-sm text-slate-600 mt-1.5 line-clamp-1">${esc(g.highlight)}</p>` : ''}
-              <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-                <span class="font-bold text-navy-900">${esc(amountText(g))}</span>
-                <span class="font-semibold ${deadlineClass(g)}">${esc(deadlineText(g))}</span>
-                <span class="flex flex-wrap items-center gap-1 text-[11px] font-medium">${statusTags(g)}</span>
-              </div>
+              <button onclick="event.stopPropagation(); toggleFav(${arg(g.id)})" aria-label="收藏" class="w-9 h-9 rounded-full text-slate-400 hover:text-[#FF2D55] flex items-center justify-center shrink-0">${favIcon(g)}</button>
+              <i class="fa-solid fa-chevron-right text-slate-300 text-xs shrink-0"></i>
             </div>
           </article>`).join('');
       }
@@ -1234,7 +1333,7 @@
 
       $('pageNumbersContainer').innerHTML = pages.map((p) => p === '...'
         ? '<span class="px-1.5 text-xs text-slate-400">...</span>'
-        : `<button onclick="goToPage(${p})" class="w-8 h-8 rounded-full text-xs font-bold transition ${p === page ? 'bg-navy-900 text-white' : 'hover:bg-slate-100 text-navy-900'}">${p}</button>`
+        : `<button onclick="goToPage(${p})" class="w-8 h-8 rounded-full text-[13px] font-semibold transition ${p === page ? 'bg-sky-600 text-white' : 'hover:bg-white text-navy-900'}">${p}</button>`
       ).join('');
     }
 
@@ -1277,8 +1376,8 @@
     // ============================================================================
     function setViewMode(mode) {
       state.viewMode = mode;
-      $('viewGridBtn').className = `px-2.5 py-1.5 rounded-full text-xs font-bold transition ${mode === 'grid' ? 'bg-navy-900 text-white' : 'text-slate-500 hover:text-navy-900'}`;
-      $('viewListBtn').className = `px-2.5 py-1.5 rounded-full text-xs font-bold transition ${mode === 'list' ? 'bg-navy-900 text-white' : 'text-slate-500 hover:text-navy-900'}`;
+      $('viewGridBtn').className = `px-2.5 py-1.5 rounded-lg text-xs transition ${mode === 'grid' ? 'bg-white text-navy-900 shadow' : 'text-slate-600'}`;
+      $('viewListBtn').className = `px-2.5 py-1.5 rounded-lg text-xs transition ${mode === 'list' ? 'bg-white text-navy-900 shadow' : 'text-slate-600'}`;
       if (lastResult) renderResults();
     }
 
@@ -1442,7 +1541,7 @@
           ? `共 ${data.total} 筆符合，以下列出最相關的 ${data.items.length} 筆`
           : `共 ${data.items.length} 筆符合`;
         $('recList').innerHTML = data.items.map(({ grant: g, reasons, cautions }, i) => `
-          <article onclick="openDetailModal(${arg(g.id)})" class="cursor-pointer group flex gap-3 p-3.5 sm:p-4 rounded-xl border border-slate-200 hover:border-slate-400 transition">
+          <article onclick="openDetailModal(${arg(g.id)})" style="--i:${Math.min(i, 11)}" class="ios-enter ios-press cursor-pointer group flex gap-3 p-3.5 sm:p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 transition">
             <span class="w-6 shrink-0 pt-2.5 text-center text-sm font-black text-slate-400">${i + 1}</span>
             ${orgMark(g, 'w-11 h-11')}
             <div class="flex-1 min-w-0">
@@ -1458,7 +1557,7 @@
               <div class="mt-2.5 flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-md border ${amountStyle(g)} font-extrabold text-xs">${esc(amountText(g))}</span>
                 <span class="text-xs font-semibold ${deadlineClass(g)}">${esc(deadlineText(g))}</span>
-                ${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="ml-auto px-2.5 py-1 rounded-lg bg-navy-900 hover:bg-sky-600 text-white text-[11px] font-bold transition"><i class="fa-solid fa-globe text-sky-300 mr-1"></i>官方網站</a>` : ''}
+                ${g.url ? `<a href="${esc(g.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="ml-auto px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold transition"><i class="fa-solid fa-globe text-sky-300 mr-1"></i>官方網站</a>` : ''}
               </div>
             </div>
           </article>`).join('');
@@ -1501,6 +1600,7 @@
       }
       activeGrant = g;
 
+      $('modalHero').innerHTML = cardMedia(g, 'max-h-[220px] w-full');
       $('modalLogo').classList.toggle('hidden', !g.logo);
       if (g.logo) { $('modalLogo').src = g.logo; $('modalLogo').alt = `${g.organization} 標誌`; }
       $('modalCatBadge').textContent = g.fundingType;
@@ -2172,14 +2272,27 @@
     const MODAL_IDS = ['detailModal', 'advFilterModal', 'hostModal', 'authModal', 'accountModal'];
 
     function openModal(id) {
+      clearTimeout($(id)._closeTimer);
+      $(id).classList.remove('is-closing');
       $(id).classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
 
+    const REDUCE_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // 關閉時先播放收合動畫，再隱藏
     function closeModal(id) {
-      $(id).classList.add('hidden');
-      const anyOpen = MODAL_IDS.some((m) => !$(m).classList.contains('hidden')) || !$('drawerOverlay').classList.contains('hidden');
-      if (!anyOpen) document.body.style.overflow = '';
+      const el = $(id);
+      if (el.classList.contains('hidden')) return;
+      const finish = () => {
+        el.classList.remove('is-closing');
+        el.classList.add('hidden');
+        const anyOpen = MODAL_IDS.some((m) => !$(m).classList.contains('hidden')) || !$('drawerOverlay').classList.contains('hidden');
+        if (!anyOpen) document.body.style.overflow = '';
+      };
+      if (REDUCE_MOTION) return finish();
+      el.classList.add('is-closing');
+      clearTimeout(el._closeTimer);
+      el._closeTimer = setTimeout(finish, 260);
     }
 
     document.addEventListener('keydown', (e) => {
@@ -2199,8 +2312,15 @@
     $('drawerBackdrop').addEventListener('click', closeDrawer);
 
     function closeDrawer() {
-      drawerOverlay.classList.add('hidden');
-      if (!MODAL_IDS.some((m) => !$(m).classList.contains('hidden'))) document.body.style.overflow = '';
+      if (drawerOverlay.classList.contains('hidden')) return;
+      const finish = () => {
+        drawerOverlay.classList.remove('is-closing');
+        drawerOverlay.classList.add('hidden');
+        if (!MODAL_IDS.some((m) => !$(m).classList.contains('hidden'))) document.body.style.overflow = '';
+      };
+      if (REDUCE_MOTION) return finish();
+      drawerOverlay.classList.add('is-closing');
+      setTimeout(finish, 260);
     }
 
     let toastTimer = null;
@@ -2214,6 +2334,14 @@
     // ============================================================================
     // 11. 啟動
     // ============================================================================
+    // 大標題捲出畫面後，導覽列中間顯示小標題（iOS 的做法）
+    (() => {
+      const header = document.querySelector('header.sticky');
+      const title = document.getElementById('pageLargeTitle');
+      if (!header || !title || !('IntersectionObserver' in window)) return;
+      new IntersectionObserver(([entry]) => header.classList.toggle('is-scrolled', !entry.isIntersecting), { rootMargin: '-64px 0px 0px 0px' }).observe(title);
+    })();
+
     window.addEventListener('DOMContentLoaded', async () => {
       if (location.protocol === 'file:') {
         showLoadError('請不要直接點兩下 index.html 開啟');
