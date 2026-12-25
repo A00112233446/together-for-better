@@ -230,7 +230,10 @@
     "description": "資格：嚴格限定「領有中華民國國民身分證」之自然人，且須以繁體中文創作。｜資金性質：無需自籌款（創作獎勵金）｜金額：創作獎勵 60萬 + 海外流浪計畫最高 20萬｜時程：年度徵件制｜提醒：屬於「獎勵金」而非傳統單據核銷補助，創作自由度極高，試寫章節與大綱完整性是過件關鍵。",
     "url": "https://grants.moc.gov.tw/",
     "verifiedAt": null,
-    "highlight": "以繁體中文創作者個人申請，核發創作獎勵金，免單據核銷"
+    "highlight": "以繁體中文創作者個人申請，核發創作獎勵金，免單據核銷",
+    "logo": "/logos/moc.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://grants.moc.gov.tw/"
   },
   {
     "id": "TW-13",
@@ -320,7 +323,10 @@
     "description": "資格：學生組限台灣大專校院在學學生（含在台就讀之外籍生可組隊）；新創企業組限台灣登記公司。｜資金性質：無需自籌款（競賽獎金）｜金額：總獎金約 30萬~50萬（單項首獎約 10萬）｜時程：每年一屆（通常3~4月徵件）｜提醒：國內歷史最悠久的創業競賽之一，獲獎團隊在申請教育部 U-start 計畫時通常享有加分優勢。",
     "url": "https://bhuntr.com/",
     "verifiedAt": null,
-    "highlight": "大專生組隊參加創業提案競賽，獲獎有助於申請 U-start"
+    "highlight": "大專生組隊參加創業提案競賽，獲獎有助於申請 U-start",
+    "logo": "/logos/bhuntr.com.png",
+    "logoFit": "contain",
+    "logoSource": "https://bhuntr.com/"
   },
   {
     "id": "TW-18",
@@ -410,7 +416,10 @@
     "description": "資格：限台灣大專校院師生或國科會轄下研究機構研發團隊（技術來源須為台灣學研機構）。｜資金性質：無需自籌款（創業傑出獎金）｜金額：創業傑出獎 100萬（多組）+ 企業贊助獎｜時程：每年2梯次（約1月、7月徵件）｜提醒：最適合「實驗室技術商業化」的團隊！提供密集商業模式培訓與業師輔導，獎金無需核銷直接作為創業基金。｜查證（2026-11-17）：2027年第1梯次徵件至 2026/12/30（三）中午12:00 截止",
     "url": "https://fiti.stpi.narl.org.tw/",
     "verifiedAt": "2026-11-17",
-    "highlight": "以實驗室技術為基礎之師生創業團隊，提供培訓與業師輔導"
+    "highlight": "以實驗室技術為基礎之師生創業團隊，提供培訓與業師輔導",
+    "logo": "/logos/nstc.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.nstc.gov.tw/"
   },
   {
     "id": "SCH-01",
@@ -548,7 +557,9 @@
     "description": "適用學制：國小、國中、高中職、大專校院｜資格：限設籍「臺南市」滿6個月以上之在學學生，分清寒助學金與優秀獎學金（智育80分以上、體育75分以上）。｜性質：地方信眾回饋獎助學金｜金額：高中職 5,000元 / 大專校院 8,000~10,000元｜時程：每年1次（通常9月開學後徵件）｜提醒：台南地區規模最大的宮廟獎學金，名額多、錄取率高；全台各地如大甲鎮瀾宮、北港朝天宮、鹿港天后宮、新竹都城隍廟皆有類似在地設籍獎學金。",
     "url": "https://www.tiantan.org.tw/",
     "verifiedAt": null,
-    "highlight": "設籍臺南市滿 6 個月之學生，分清寒及優秀兩類"
+    "highlight": "設籍臺南市滿 6 個月之學生，分清寒及優秀兩類",
+    "logo": "/logos/card-sch03.png",
+    "logoFit": "cover"
   },
   {
     "id": "SCH-04",
@@ -825,7 +836,10 @@
     "description": "適用學制：國小至大專校院｜資格：大樹計畫針對弱勢家庭學童學雜費補助；卓越獎學金則鼓勵具備「特殊才藝、體育、學業或公益領導力」之大學生。｜性質：學雜費補助 / 卓越青年獎學金｜金額：大專卓越獎學金 20,000~50,000元｜時程：每年1~2次（依各專案公告）｜提醒：卓越獎學金不限低收入戶，只要在社團領導、志工服務或特定專長有亮眼表現的大學生皆可角逐。",
     "url": "https://www.cathaycharity.org.tw/",
     "verifiedAt": null,
-    "highlight": "於才藝、體育、學業或公益有具體表現之大學生"
+    "highlight": "於才藝、體育、學業或公益有具體表現之大學生",
+    "logo": "/logos/cathaybk.com.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.cathaybk.com.tw/"
   },
   {
     "id": "SCH-10",
@@ -869,7 +883,10 @@
     "url": "https://www.tsmc-foundation.org/udreamer/2025/signup",
     "verifiedAt": null,
     "highlight": "大專及碩士生 2–5 人組隊提出築夢企劃，每組最高 50 萬元",
-    "deadlineNote": "每年秋季徵件；2026 年度已於 10/15 截止，請留意下一屆公告"
+    "deadlineNote": "每年秋季徵件；2026 年度已於 10/15 截止，請留意下一屆公告",
+    "logo": "/logos/tsmc-foundation.org.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.tsmc-foundation.org/"
   },
   {
     "id": "SCH-11",
@@ -960,7 +977,10 @@
     "description": "適用學制：高中職、大專校院、碩博士班｜資格：依特定「祖籍/原籍地」（如宜蘭同鄉會、雲林同鄉會、金門同鄉會）或「特定姓氏宗親會」資格申請，學業成績通常需 80 分以上。｜性質：會員子女及同鄉優秀獎學金｜金額：大專 5,000~20,000元 / 碩博士 10,000~30,000元｜時程：每年1~2次（多在3~4月與9~10月）｜提醒：【網站差異化功能亮點】競爭者極少！建議網站問卷加入「父母祖籍縣市」與「姓氏」選填提示，幫學生挖出高過件率的冷門獎學金。",
     "url": "https://helpdreams.moe.edu.tw/",
     "verifiedAt": null,
-    "highlight": "依祖籍或姓氏申請之同鄉會、宗親會獎學金"
+    "highlight": "依祖籍或姓氏申請之同鄉會、宗親會獎學金",
+    "logo": "/logos/studyabroad.moe.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.edu.tw/"
   },
   {
     "id": "SCH-13",
@@ -1096,7 +1116,10 @@
     "description": "適用學制：大專校院在學學生（含醫學系、理工、文法商）｜資格：凡具正式學籍之在學學生（含外籍生與僑生），依前學期系排名（如前 5%）自動核發書卷獎，或申請校友會、醫院/企業捐贈之院系專屬獎學金。｜性質：學業優良獎勵金（多數免申請自動核發或校內簡式申請）｜金額：每學期 3,000 ~ 50,000元不等｜時程：每學期開學後 1 個月內｜提醒：校內獎學金常被學生忽略！尤其是醫學院、工學院與商學院常有校友捐贈的「指定科系獎學金」，競爭範圍僅限同系同學。",
     "url": "https://helpdreams.moe.edu.tw/",
     "verifiedAt": null,
-    "highlight": "依系排名核發之書卷獎，另有院系專屬獎學金"
+    "highlight": "依系排名核發之書卷獎，另有院系專屬獎學金",
+    "logo": "/logos/phitauphi.org.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://phitauphi.org.tw/"
   },
   {
     "id": "SCH-16",
@@ -1140,7 +1163,10 @@
     "description": "適用學制：高中職、大專校院在學學生｜資格：家境清寒或突遭變故之在學學生，學業平均 75 分以上、操行 80 分以上。｜性質：助學金 + 公益志工培力｜金額：大專校院每學期 10,000~20,000元｜時程：每年2次（3月、9月）｜提醒：除獎學金外，亦提供全聯門市實習與青年職涯培力活動。",
     "url": "https://www.pxmart.org.tw/",
     "verifiedAt": null,
-    "highlight": "清寒或突遭變故之學生，另提供實習與培力活動"
+    "highlight": "清寒或突遭變故之學生，另提供實習與培力活動",
+    "logo": "/logos/phdf.org.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.phdf.org.tw/"
   },
   {
     "id": "ESG-07",
@@ -1278,7 +1304,10 @@
     "description": "適用對象：青年行動團隊 / 社會創新提案者｜資格：主要針對在台居住或就學之 18~35 歲青年團隊，計畫執行地點以台灣社區或校園為主。｜資金性質：專案執行獎勵金｜金額：依提案規模核發行動獎金（數萬至數十萬元）｜時程：每年一屆（年初徵件、當年執行）｜提醒：非常適合將永續理念轉化為校園或社區小型實作專案的青年團隊。",
     "url": "https://bhuntr.com/",
     "verifiedAt": null,
-    "highlight": "18–35 歲青年於校園或社區推動永續小型專案"
+    "highlight": "18–35 歲青年於校園或社區推動永續小型專案",
+    "logo": "/logos/bhuntr.com.png",
+    "logoFit": "contain",
+    "logoSource": "https://bhuntr.com/"
   },
   {
     "id": "GL-04",
@@ -1469,7 +1498,10 @@
     "description": "適用對象：個人開發者 / 學生 / 新創團隊｜資格：絕大多數線上黑客松開放全球開發者參與（台灣完全符合資格，僅排除受美國制裁國家及極少數限美國居民之實體賽）。｜資金性質：無需自籌款（競賽獎金 + 雲端額度）｜金額（原幣別，amountMax 為約當台幣）：單場總獎金 US$10,000 ~ US$500,000｜時程：每週皆有新賽事上線｜提醒：開發者與 AI 團隊累積國際作品集與賺取第一桶金的最快途徑，建議在網站中直接串接其公開賽事分類。",
     "url": "https://devpost.com/",
     "verifiedAt": null,
-    "highlight": "線上黑客松平台，全球開發者可參加，臺灣符合資格"
+    "highlight": "線上黑客松平台，全球開發者可參加，臺灣符合資格",
+    "logo": "/logos/devpost.com.png",
+    "logoFit": "contain",
+    "logoSource": "https://devpost.com/"
   },
   {
     "id": "GL-08",
@@ -1655,7 +1687,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：恩奕遊戲大專院校商業競賽、全國連鎖加盟產業創新提案競賽、ATCC 全國大專院校商業個案大賽｜參賽對象：大專校院學生（不限科系跨領域組隊）｜資格：多數限「台灣大專校院在學學生」（在台就讀之外籍生/僑生具備學生證即可與本國生組隊參賽）。｜獎金區間：1萬 ~ 30萬（總獎金常達 50萬~100萬）｜作品形式：商業企劃書（PDF/PPT）、現場簡報答辯｜提醒：適合「沒有技術背景但擅長商業策略、市場分析」的學生團隊；獲獎不僅有獎金，通常還能直接獲得企業實習或正職面試快速通關。",
     "url": "https://bhuntr.com/tw/category/%E4%BC%81%E5%8A%83%E7%AB%B6%E8%B3%BD",
     "verifiedAt": null,
-    "highlight": "商業個案與企業提案類競賽彙整，可跨系組隊"
+    "highlight": "商業個案與企業提案類競賽彙整，可跨系組隊",
+    "logo": "/logos/card-bh01.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-02",
@@ -1699,7 +1733,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：全球品牌大賽（六都創新永續城市行銷提案）、大創意家 AI+行銷高手青年提案競賽、台灣廣告節創意戰鬥營｜參賽對象：大專校院學生、行銷從業人員、自由接案者｜資格：民間企業主辦之行銷賽多不限國籍（需用中文撰寫企劃）；但若為縣市政府觀光局委辦，部分會限本國籍或台灣居民。｜獎金區間：5,000元 ~ 10萬｜作品形式：行銷整合企劃書、社群貼文/短影音腳本、廣告金句｜提醒：準備門檻親民、無需寫程式或做硬體原型，適合快速累積行銷作品集；近年題目高度結合「AI 行銷工具應用」與「城市/永續品牌」。",
     "url": "https://bhuntr.com/tw/tag/%E8%A1%8C%E9%8A%B7%E4%BC%81%E5%8A%83",
     "verifiedAt": null,
-    "highlight": "行銷企劃與品牌提案類競賽彙整"
+    "highlight": "行銷企劃與品牌提案類競賽彙整",
+    "logo": "/logos/card-bh02.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-03",
@@ -1744,7 +1780,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：總統盃黑客松、梅竹黑客松、企業 AI 應用開發挑戰賽、資料創新應用大賞｜參賽對象：工程師、資料科學家、UI/UX 設計師、跨領域學生｜資格：總統盃黑客松設有「國際松」完全不限國籍；企業黑客松多數開放全球開發者，僅少數政府資料應用賽要求隊員含台灣籍。｜獎金區間：3萬 ~ 50萬（總統盃為卓越團隊榮譽+資源）｜作品形式：可運作的軟體原型（MVP/Demo）、GitHub 程式碼、簡報｜提醒：最適合「技術開發者」驗證點子！建議推薦給已有初步程式碼構想的團隊，賽後常可直接拿原型去申請數發部或國科會計畫。",
     "url": "https://bhuntr.com/tw/tag/%E9%BB%91%E5%AE%A2%E6%9D%BE",
     "verifiedAt": null,
-    "highlight": "黑客松與 AI 開發類競賽彙整，適合跨領域組隊"
+    "highlight": "黑客松與 AI 開發類競賽彙整，適合跨領域組隊",
+    "logo": "/logos/card-bh03.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-04",
@@ -1787,7 +1825,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：各縣市文化節慶主視覺設計、企業品牌吉祥物（Mascot）徵選、公部門宣導海報設計大賽｜參賽對象：設計科系學生、平面設計師、插畫創作者｜資格：絕大多數設計與吉祥物徵選「不限國籍與年齡」，全球設計師皆可線上投稿（外籍得獎者需扣繳 20% 競技競賽所得稅）。｜獎金區間：1萬 ~ 15萬｜作品形式：AI/PSD 向量原始檔、設計理念說明、應用模擬圖｜提醒：個人即可參賽、無需組隊！注意看清簡章中的「著作財產權讓與」條款，部分公部門比賽得獎後著作權會歸主辦單位所有。",
     "url": "https://bhuntr.com/tw/category/%E5%B9%B3%E9%9D%A2%E8%A8%AD%E8%A8%88",
     "verifiedAt": null,
-    "highlight": "主視覺、吉祥物及海報設計類競賽彙整"
+    "highlight": "主視覺、吉祥物及海報設計類競賽彙整",
+    "logo": "/logos/card-bh04.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-05",
@@ -1832,7 +1872,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：金點新秀設計獎、綠色包裝設計競賽、智慧家居與輔具創新設計大賽｜參賽對象：工業設計、產品設計系學生與設計工作室｜資格：企業主辦之產品與包裝設計賽多數全球開放；金點新秀設計獎則限台灣大專校院設計相關科系應屆畢業生。｜獎金區間：2萬 ~ 30萬｜作品形式：3D 渲染圖（Rendering）、機構設計圖、實體模型｜提醒：作品若具備量產潛力，除了拿獎金外，非常適合進一步媒合製造商進行專利授權或募資平台預購。",
     "url": "https://bhuntr.com/tw/category/%E7%94%A2%E5%93%81%E8%A8%AD%E8%A8%88",
     "verifiedAt": null,
-    "highlight": "產品、包裝及輔具設計類競賽彙整"
+    "highlight": "產品、包裝及輔具設計類競賽彙整",
+    "logo": "/logos/card-bh05.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-06",
@@ -1877,7 +1919,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：MOD 微電影暨金片子創作大賽、神農街文化短影音競賽、各部會反詐騙/淨零綠生活短影音徵選｜參賽對象：影視傳播學生、YouTuber/創作者、獨立製片團隊｜資格：多數不限國籍，全球創作者皆可投稿（需附繁體中文字幕）；部分部會宣導賽要求團隊代表人具台灣國籍或居留證以利領獎核銷。｜獎金區間：1萬 ~ 100萬（金片子首獎高達百萬）｜作品形式：MP4 影片檔（30秒~15分鐘不等）、劇本大綱｜提醒：影像類競賽的獎金上限在民間賽事中名列前茅！若作品已在學校畢製完成，可「一魚多吃」同時投遞多個主題相符的影展與微電影獎。",
     "url": "https://bhuntr.com/tw/category/%E5%BD%B1%E7%89%87%E5%89%B5%E4%BD%9C",
     "verifiedAt": null,
-    "highlight": "微電影、短影音及動畫類競賽彙整"
+    "highlight": "微電影、短影音及動畫類競賽彙整",
+    "logo": "/logos/card-bh06.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-07",
@@ -1920,7 +1964,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：林榮三文學獎、時報文學獎、台積電青年學生文學獎、優良電影劇本徵選｜參賽對象：個人文字創作者、在學學生、編劇｜資格：民間三大報文學獎（林榮三、時報、聯合報）皆「全球華文創作者不限國籍」皆可投稿！但文化部「優良電影劇本」限中華民國國民。｜獎金區間：1萬 ~ 60萬（優良電影劇本優等獎達數十萬）｜作品形式：純文字稿件（Word/PDF）、劇本分場大綱｜提醒：零成本啟動資金來源！特別注意「未曾公開發表（含個人部落格與社群媒體）」是文學獎的鐵律，投稿前切勿先公開全文。",
     "url": "https://bhuntr.com/tw/category/%E6%96%87%E5%AD%B8%E5%89%B5%E4%BD%9C",
     "verifiedAt": null,
-    "highlight": "文學、散文、小說及劇本獎項彙整"
+    "highlight": "文學、散文、小說及劇本獎項彙整",
+    "logo": "/logos/card-bh07.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-08",
@@ -1963,7 +2009,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：國家公園生態攝影大賽、地方文化館建築之美攝影徵件、企業永續環境攝影獎｜參賽對象：攝影愛好者、個人創作者（不限年齡與背景）｜資格：幾乎 100% 不限國籍（外籍旅客在台拍攝之作品亦可參賽），僅要求拍攝地點必須位於指定之台灣景點或國家公園內。｜獎金區間：3,000元 ~ 10萬｜作品形式：高解析度 JPG/RAW 檔、拍攝地點與故事文字｜提醒：適合網站作為「低門檻入門推薦」，讓一般大眾或攝影愛好者用既有作品即可參加。",
     "url": "https://bhuntr.com/tw/category/%E6%94%9D%E5%BD%B1%E6%AF%94%E8%B3%BD",
     "verifiedAt": null,
-    "highlight": "生態與人文攝影競賽彙整"
+    "highlight": "生態與人文攝影競賽彙整",
+    "logo": "/logos/card-bh08.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-09",
@@ -2007,7 +2055,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：104 人力銀行高中職公益教材徵稿競賽、偏鄉數位學習教案設計大賽、永續飲食教育教案徵選｜參賽對象：現職教師、師培生、教育科技新創、大學生｜資格：因教案需緊扣台灣《108 課綱》與本土教育場域，多數限具中華民國國籍或台灣現職教師、大學師培生參與。｜獎金區間：5,000元 ~ 8萬｜作品形式：教學活動設計表（教案）、教學簡報、學習單｜提醒：適合教育領域創業者或師培生，優秀教案常有機會被納入大型公益平台向全台學校推廣。",
     "url": "https://bhuntr.com/tw/category/%E4%BC%81%E5%8A%83%E7%AB%B6%E8%B3%BD",
     "verifiedAt": null,
-    "highlight": "教材與教案設計類競賽彙整"
+    "highlight": "教材與教案設計類競賽彙整",
+    "logo": "/logos/card-bh09.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-10",
@@ -2052,7 +2102,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：育達觀休盃創意遊程設計競賽、各縣市深度旅遊與文化走讀路線徵選｜參賽對象：觀光餐旅學生、地方文史工作者、旅行社規劃師｜資格：大專盃遊程賽限台灣大專校院在學學生（含在台就讀外籍生）；地方觀光局徵選多限台灣居民或合法旅行業。｜獎金區間：5,000元 ~ 5萬｜作品形式：遊程規劃書（含交通動線、預算表、食宿安排）｜提醒：適合結合地方文化、長輩友善旅遊或永續低碳旅遊的團隊，優秀提案常直接被地方政府採納為推廣路線。",
     "url": "https://bhuntr.com/tw/tag/%E9%81%8A%E7%A8%8B%E8%A8%AD%E8%A8%88",
     "verifiedAt": null,
-    "highlight": "遊程設計與地方創生提案類競賽彙整"
+    "highlight": "遊程設計與地方創生提案類競賽彙整",
+    "logo": "/logos/card-bh10.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-11",
@@ -2095,7 +2147,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：手搖飲創意廣告金句競賽、新興園區/吉祥物命名活動、節電標語徵選｜參賽對象：全民皆可（個人即可，10 分鐘內可完成投稿）｜資格：民間品牌命名與金句徵選多不限國籍；公部門宣導標語則偶爾規定「限具中華民國國籍或持有台灣居留證者」。｜獎金區間：1,000元 ~ 3萬（或等值禮券/商品）｜作品形式：50字以內標語 + 100字創意說明｜提醒：適合網站設計「快速任務/新手村專區」，讓使用者體驗在 15 分鐘內完成第一次獎金投遞。",
     "url": "https://bhuntr.com/tw/tag/%E5%91%BD%E5%90%8D",
     "verifiedAt": null,
-    "highlight": "標語、命名及創意徵選彙整，參加門檻較低"
+    "highlight": "標語、命名及創意徵選彙整，參加門檻較低",
+    "logo": "/logos/card-bh11.png",
+    "logoFit": "cover"
   },
   {
     "id": "BH-12",
@@ -2140,7 +2194,9 @@
     "description": "說明：此筆為競賽類別彙整，非單一賽事｜代表賽事：戰國策全國創新創業競賽、臺北好社企、各大學育成中心新創 Demo Day 競賽｜參賽對象：大學生創業團隊、早期新創公司（設立3年內）｜資格：若涉及政府創業獎金或育成進駐資源，通常要求團隊負責人具中華民國國籍，或公司已於台灣完成設立登記。｜獎金區間：3萬 ~ 100萬｜作品形式：營運計畫書（BP）、商業模式圖（BMC）、Pitch 簡報｜提醒：連接「競賽獎金」與「政府正式補助」的關鍵橋樑！在育成中心舉辦的創業賽獲獎，通常能直接獲得進駐優惠與 U-start/SBIR 輔導推薦。",
     "url": "https://bhuntr.com/tw/tag/%E5%89%B5%E6%A5%AD%E7%AB%B6%E8%B3%BD",
     "verifiedAt": null,
-    "highlight": "創業競賽與育成選拔彙整"
+    "highlight": "創業競賽與育成選拔彙整",
+    "logo": "/logos/card-bh12.png",
+    "logoFit": "cover"
   },
   {
     "id": "F003",
@@ -2496,7 +2552,10 @@
     "verifiedAt": "2026-11-22",
     "group": "TW",
     "source": "funding-data-2026-11-22-v2",
-    "highlight": "設籍新竹市之青年購置 AI 工具，補助半額，最高 3 千元"
+    "highlight": "設籍新竹市之青年購置 AI 工具，補助半額，最高 3 千元",
+    "logo": "/logos/hccg-ai-youth.png",
+    "logoFit": "contain",
+    "logoSource": "https://dgservice.hccg.gov.tw/"
   },
   {
     "id": "F011",
@@ -2692,7 +2751,10 @@
     "verifiedAt": "2026-11-22",
     "group": "SCH",
     "source": "funding-data-2026-11-22-v2",
-    "highlight": "持低收入戶證明之日間部大專及高中職學生"
+    "highlight": "持低收入戶證明之日間部大專及高中職學生",
+    "logo": "/logos/taso.org.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.taso.org.tw/"
   },
   {
     "id": "F015",
@@ -3095,7 +3157,10 @@
     "verifiedAt": "2026-11-22",
     "group": "TW",
     "source": "funding-data-2026-11-22-v2",
-    "highlight": "18 歲以上青年藝術創作者個人申請；115 年度已截止"
+    "highlight": "18 歲以上青年藝術創作者個人申請；115 年度已截止",
+    "logo": "/logos/moc.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://grants.moc.gov.tw/"
   },
   {
     "id": "F023",
@@ -3277,7 +3342,9 @@
     ],
     "description": "對象：國內各醫學院醫學系學生（公文正本含臺北醫學大學醫學院）｜資格：家境清寒｜金額：每名3萬元；115年度媒合基金會資源共23個名額｜時程：每年9月15日至10月15日掛號郵寄申請｜提醒：申請辦法與表格在台北市醫師公會網站「熱門消息」下載。",
     "url": "https://med.nycu.edu.tw/wp-content/uploads/115年度台北市醫師公會獎助學金申請-1.pdf",
-    "highlight": "醫學系清寒學生，每名 3 萬元，每年 9–10 月受理"
+    "highlight": "醫學系清寒學生，每名 3 萬元，每年 9–10 月受理",
+    "logo": "/logos/card-med01.png",
+    "logoFit": "cover"
   },
   {
     "fields": [
@@ -3372,7 +3439,9 @@
     "category": "醫學研究論文獎",
     "description": "對象：具在學資格之各校醫學系學生，從事醫學領域研究且成果優異者，原則上由指導教授推薦｜獎項：特優1名6萬元、優等至多3名各3萬元、佳作至多5名各1.2萬元｜申請：線上填表並上傳論文，紙本由系辦造冊寄送｜提醒：大二開始進實驗室做研究的話，可以當作目標。",
     "url": "https://med.nycu.edu.tw/wp-content/uploads/附件2-2024-財團法人臺灣醫學發展基金會論文獎-設置辦法.pdf",
-    "highlight": "醫學系學生研究論文獎，須指導教授推薦，最高 6 萬元"
+    "highlight": "醫學系學生研究論文獎，須指導教授推薦，最高 6 萬元",
+    "logo": "/logos/tmdf-award.png",
+    "logoFit": "contain"
   },
   {
     "fields": [
@@ -3682,7 +3751,10 @@
     "url": "https://pd.nhri.edu.tw/award/award-ex/fhs-nhri-physician-scientists-cultivation-program/",
     "highlight": "醫學系大二起暑期做研究，月領7千另有英文報告獎",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/nhri.edu.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.nhri.edu.tw/"
   },
   {
     "id": "MED-10",
@@ -3730,7 +3802,9 @@
     "url": "https://www.csie.ncu.edu.tw/file/d32b5d07861647f1ee9f8eda2170f280",
     "highlight": "醫學系清寒生每學期最高約9.5萬，1月與7月收件",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/card-med10.png",
+    "logoFit": "cover"
   },
   {
     "id": "MED-11",
@@ -3778,7 +3852,10 @@
     "highlight": "北醫醫學系低收／中低收，每年最高20萬元",
     "verifiedAt": "2026-12-24",
     "source": "research-2026-12-24",
-    "deadline": null
+    "deadline": null,
+    "logo": "/logos/tmu.edu.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.tmu.edu.tw/"
   },
   {
     "id": "MED-12",
@@ -3827,7 +3904,10 @@
     "url": "https://www.tmuaf.org.tw/scholarships_detail.php?id=3",
     "highlight": "醫學大學及北醫大一新生，每名5萬，9月受理",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/tmuaf.org.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.tmuaf.org.tw/"
   },
   {
     "id": "TW-30",
@@ -3876,7 +3956,10 @@
     "url": "https://www3.stat.sinica.edu.tw/2026internship/",
     "highlight": "中研院暑期全職實習，大學部月領最高2.1萬",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/sinica.edu.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.sinica.edu.tw/"
   },
   {
     "id": "TW-31",
@@ -3925,7 +4008,10 @@
     "url": "https://esb.nfu.edu.tw/en/home/ann/2026-Summer-Undergraduate-Training-Program-%E2%80%93-Academia-Sinica-Biotechnology-Center-in-Southern-Taiwan-76577251",
     "highlight": "中研院南部生技中心暑期研究，月領1.2萬起",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/sinica.edu.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.sinica.edu.tw/"
   },
   {
     "id": "TW-32",
@@ -3975,7 +4061,10 @@
     "url": "https://phrtacp.ntu.edu.tw/upload/files/2026-%E7%B2%BE%E6%BA%96%E9%86%AB%E7%99%82%E5%89%B5%E6%A5%AD%E7%AB%B6%E8%B3%BD-%E7%B0%A1%E7%AB%A0-20260611.pdf",
     "highlight": "精準醫療創業提案，金獎5萬，北醫為協辦校",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/phrtacp.ntu.edu.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://phrtacp.ntu.edu.tw/"
   },
   {
     "id": "TW-33",
@@ -4025,7 +4114,10 @@
     "url": "https://www.npust.edu.tw/portaldoc/news/113251_2.pdf",
     "highlight": "智慧醫材與健康科技提案，第一名3萬",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/studyabroad.moe.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.edu.tw/"
   },
   {
     "id": "TW-34",
@@ -4075,7 +4167,10 @@
     "url": "https://news.stust.edu.tw/id/92989",
     "highlight": "大專菸酒防制短影音，首獎1.2萬",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/studyabroad.moe.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.edu.tw/"
   },
   {
     "id": "TW-35",
@@ -4122,7 +4217,10 @@
     "url": "https://osa.tmu.edu.tw/front/Curriculum_Development_Section/Curriculum_Development_Section01/news.php?ID=0fe44d3fc2c343362b9527f691cab55fe9855698cbce0b0ee5d37bb55923e7d9255f905d212bd866163fb7bf0d652fc3&Sn=7203",
     "highlight": "青年節大專優秀青年，北醫校內收件至1/29",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/tmu.edu.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.tmu.edu.tw/"
   },
   {
     "id": "TW-36",
@@ -4171,7 +4269,10 @@
     "url": "https://laws.gov.taipei/law/LawSearch/LawExport/FL078859?type=0",
     "highlight": "北市低收入戶大專生，每月6,358元，本學期收至12/31",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/gov.taipei.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.gov.taipei/"
   },
   {
     "id": "TW-37",
@@ -4219,7 +4320,10 @@
     "url": "https://osa.ntua.edu.tw/userfiles/files/2-28新北市政府獎學金常見問題.pdf",
     "highlight": "設籍新北大專生，平均80分可領2萬，約4月申請",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/youth.ntpc.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.ntpc.gov.tw/"
   },
   {
     "id": "SCH-30",
@@ -4268,7 +4372,10 @@
     "highlight": "家庭年所得90萬以下，每學期抵學雜費最高2萬",
     "verifiedAt": "2026-12-24",
     "source": "research-2026-12-24",
-    "deadline": null
+    "deadline": null,
+    "logo": "/logos/studyabroad.moe.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.edu.tw/"
   },
   {
     "id": "SCH-31",
@@ -4316,7 +4423,10 @@
     "highlight": "原住民大專生每學期獎學金3.2萬，透過學校申請",
     "verifiedAt": "2026-12-24",
     "source": "research-2026-12-24",
-    "deadline": null
+    "deadline": null,
+    "logo": "/logos/cip.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.cip.gov.tw/"
   },
   {
     "id": "SCH-32",
@@ -4364,7 +4474,10 @@
     "url": "https://www.hgsh.hc.edu.tw/view-doc/8/114 學年度新住民及子女培力與獎助（勵）學金計畫.pdf",
     "highlight": "新住民子女大專生，優秀或清寒7千–8千元",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/immigration.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.immigration.gov.tw/"
   },
   {
     "id": "SCH-33",
@@ -4412,7 +4525,10 @@
     "highlight": "大專身障生成績80分以上，每年最高4萬",
     "verifiedAt": "2026-12-24",
     "source": "research-2026-12-24",
-    "deadline": null
+    "deadline": null,
+    "logo": "/logos/studyabroad.moe.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.edu.tw/"
   },
   {
     "id": "SCH-34",
@@ -4460,7 +4576,10 @@
     "url": "https://dss.ntu.edu.tw/board/download/sn/327",
     "highlight": "逆境向上大專生，獎助25萬，經學校推薦",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/studyabroad.moe.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.edu.tw/"
   },
   {
     "id": "SCH-35",
@@ -4511,7 +4630,10 @@
     "url": "https://osa.tmu.edu.tw/front/case_1/Discipline_Section01/news.php?ID=cb27e067cc1d1024986bc0dbad134fd2b00a8ce6252c9cc8045526e27a4427ff&Sn=5882",
     "highlight": "北醫清寒前30%，每月最高1萬發9個月",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/studyabroad.moe.gov.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.edu.tw/"
   },
   {
     "id": "SCH-36",
@@ -4559,7 +4681,10 @@
     "highlight": "北醫弱勢生成績或語檢達標，每學期5千",
     "verifiedAt": "2026-12-24",
     "source": "research-2026-12-24",
-    "deadline": null
+    "deadline": null,
+    "logo": "/logos/tmu.edu.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.tmu.edu.tw/"
   },
   {
     "id": "SCH-37",
@@ -4614,7 +4739,9 @@
     "url": "https://life.ocu.edu.tw/p/406-1028-74060,r1012.php?Lang=zh-tw",
     "highlight": "北市新北低收中低收大二以上，每名3萬",
     "verifiedAt": "2026-12-24",
-    "source": "research-2026-12-24"
+    "source": "research-2026-12-24",
+    "logo": "/logos/card-sch37.png",
+    "logoFit": "cover"
   },
   {
     "id": "TW-38",
@@ -4667,7 +4794,10 @@
     "url": "https://contest.bhuntr.com/tw/AIforPets/",
     "highlight": "AI 解決寵物照護問題，冠軍40萬",
     "verifiedAt": "2026-12-25",
-    "source": "gemini-file-2026-12-25"
+    "source": "gemini-file-2026-12-25",
+    "logo": "/logos/royalcanin.com.png",
+    "logoFit": "contain",
+    "logoSource": "https://www.royalcanin.com/tw"
   },
   {
     "id": "SCH-38",
@@ -4717,7 +4847,9 @@
     "url": "https://www.hgsh.hc.edu.tw/view-doc/9/114 學年度第二學期「韌世代」獎助學金申請辦法.pdf",
     "highlight": "家庭遭變故的在學生，大學每學期2萬",
     "verifiedAt": "2026-12-25",
-    "source": "gemini-file-2026-12-25"
+    "source": "gemini-file-2026-12-25",
+    "logo": "/logos/card-sch38.png",
+    "logoFit": "cover"
   },
   {
     "id": "TW-39",
@@ -4769,6 +4901,9 @@
     "url": "https://cdd.stust.edu.tw/Sysid/cdd/files/attachfile/guid/s_32370_acde0e8a-821e-471a-96b3-da3fdf176050/1150302 2026金點新秀設計獎競賽簡章.pdf",
     "highlight": "新一代設計展畢業作品，年度最佳10萬",
     "verifiedAt": "2026-12-25",
-    "source": "gemini-file-2026-12-25"
+    "source": "gemini-file-2026-12-25",
+    "logo": "/logos/goldenpin.org.tw.png",
+    "logoFit": "contain",
+    "logoSource": "https://goldenpin.org.tw/"
   }
 ]
